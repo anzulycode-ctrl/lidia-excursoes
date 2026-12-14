@@ -362,7 +362,56 @@ footer.site{margin-top:68px;background:var(--petrol);color:#cfe6e3}
 .tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-weight:800;color:var(--petrol);min-height:48px}
 .tabs button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.filters select{width:100%;border:2px solid var(--line);border-radius:15px;padding:12px 14px;min-height:52px;background:#fff;font-weight:600}
+.filters select,.filters input{width:100%;border:2px solid var(--line);border-radius:15px;padding:12px 14px;min-height:52px;background:#fff;font-weight:600;color:var(--ink)}
+/* reservas: Pendentes × Confirmadas × Por excursão × Encerradas */
+.res-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:8px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.res-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;
+  border-radius:14px;padding:12px 8px;min-height:54px;font-weight:800;color:var(--petrol);font-size:.98rem}
+.res-tabs button .n{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:999px;
+  background:var(--turq-soft);color:var(--turq-dark);font-size:.86rem}
+.res-tabs button.on{background:var(--petrol);color:#fff}
+.res-tabs button.on .n{background:rgba(255,255,255,.22);color:#fff}
+.res-tabs button[data-res-view="pendentes"] .n{background:var(--amber-bg);color:#8a5f10}
+.res-tabs button[data-res-view="pendentes"].on .n{background:var(--sun);color:#5c3d00}
+.res-tabs button[data-res-view="confirmadas"] .n{background:#e2f6e8;color:var(--green-dark)}
+.res-tabs button[data-res-view="confirmadas"].on .n{background:#2fbf71;color:#fff}
+/* cartão de cada excursão */
+.exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.exc-res-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow-sm);padding:0;overflow:hidden;color:var(--ink)}
+.exc-res-card:hover{border-color:var(--turq)}
+.exc-res-card .thumb{display:block;background:#fff;border-bottom:1px solid var(--line)}
+.exc-res-card .thumb img{width:100%;height:132px;object-fit:contain;background:#fff}
+.exc-res-body{display:block;padding:16px 18px 18px}
+.exc-res-body .t{display:block;font-family:"Sora",sans-serif;font-weight:800;font-size:1.18rem;color:var(--petrol);line-height:1.2}
+.exc-res-body .d{display:block;color:var(--muted);font-weight:700;font-size:.9rem;margin:3px 0 12px}
+.occ-bar{display:flex;height:12px;border-radius:999px;background:#e8f0ef;overflow:hidden;margin-bottom:8px}
+.occ-bar i{display:block;height:100%}
+.occ-bar .b-occ{background:var(--petrol)} .occ-bar .b-res{background:var(--orange)} .occ-bar .b-wait{background:var(--sun)}
+.occ-legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-weight:700;font-size:.8rem;margin-bottom:14px}
+.occ-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.exc-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.exc-nums span{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center}
+.exc-nums small{display:block;color:var(--muted);font-weight:800;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em}
+.exc-nums b{display:block;font-family:"Sora",sans-serif;font-size:1.35rem;color:var(--petrol);line-height:1.2}
+.exc-nums .free b{color:var(--turq-dark)} .exc-nums .res b{color:var(--orange-dark)}
+.exc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:.92rem;margin-bottom:14px}
+.exc-meta span{color:var(--muted);font-weight:600}
+.exc-meta b{color:var(--ink)}
+.exc-meta .money-ok b{color:var(--green-dark)} .exc-meta .money-wait b{color:#8a5f10}
+.exc-open{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--turq-soft);color:var(--petrol);
+  font-weight:800;border-radius:999px;padding:12px;min-height:48px}
+/* detalhe da excursão no painel */
+.exc-detail-head{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);
+  padding:18px;margin-bottom:20px}
+.exc-detail-head h3{font-size:1.35rem;color:var(--petrol)}
+.exc-detail-head .d{color:var(--muted);font-weight:700;margin:3px 0 14px}
+.exc-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.res-section-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;color:var(--petrol);margin:26px 0 14px}
+.res-section-title .n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;
+  background:var(--amber-bg);color:#8a5f10;font-size:.9rem;font-family:"Manrope",sans-serif}
+.res-section-title.ok .n{background:#e2f6e8;color:var(--green-dark)}
 .res-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:20px;margin-bottom:16px}
 .res-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .res-top h4{margin:0;font-size:1.15rem;color:var(--petrol)}
@@ -466,6 +515,8 @@ dialog.modal::backdrop{background:rgba(5,45,56,.72)}
   .includes{grid-template-columns:1fr}
   .book-main{padding:18px}
   .filters,.edit-grid{grid-template-columns:1fr}
+  .res-tabs{grid-template-columns:1fr 1fr}
+  .exc-grid{grid-template-columns:1fr}
   .res-grid{grid-template-columns:1fr}
   .progress div{font-size:.62rem}
   .seat{min-height:48px}
@@ -751,14 +802,14 @@ dialog.modal::backdrop{background:rgba(5,45,56,.72)}
         <button class="btn btn-orange" type="button" id="manualToggle">+ Nova reserva manual</button>
       </div>
       <div id="manualBox" hidden></div>
-      <div class="filters">
-        <select id="filterStatus" aria-label="Filtrar por status">
-          <option value="">Todas as reservas</option>
-          <option value="pendente" selected>Aguardando confirmação</option>
-          <option value="aceita">Reservadas e ocupadas (aceitas)</option>
-          <option value="recusada">Recusadas (liberadas)</option>
-          <option value="cancelada">Canceladas (liberadas)</option>
-        </select>
+      <div class="res-tabs" role="tablist" aria-label="Reservas por situação">
+        <button type="button" data-res-view="pendentes" class="on" role="tab" aria-selected="true">Pendentes <span class="n" id="countPendentes">0</span></button>
+        <button type="button" data-res-view="confirmadas" role="tab" aria-selected="false">Confirmadas <span class="n" id="countConfirmadas">0</span></button>
+        <button type="button" data-res-view="por-excursao" role="tab" aria-selected="false">Por excursão</button>
+        <button type="button" data-res-view="encerradas" role="tab" aria-selected="false">Encerradas <span class="n" id="countEncerradas">0</span></button>
+      </div>
+      <div class="filters" id="resFilters">
+        <input id="filterSearch" type="search" placeholder="Buscar por nome, código ou WhatsApp" aria-label="Buscar reserva por nome, código ou WhatsApp">
         <select id="filterExc" aria-label="Filtrar por excursão"></select>
       </div>
       <div id="resList"></div>
@@ -2341,10 +2392,69 @@ function passengerDetailHtml(pax, exc, point, code, payTag){
     + "</dl></div>";
 }
 function statusLabel(r){
-  if(r.status==="pendente") return "Aguardando";
-  if(r.status==="aceita") return r.paid ? "Ocupada (paga)" : "Reservada";
+  if(r.status==="pendente") return "Aguardando confirmação";
+  if(r.status==="aceita") return r.paid ? "Confirmada · paga" : "Reservada";
   if(r.status==="cancelada") return "Cancelada";
   return "Recusada";
+}
+/* onde a reserva mora no painel:
+   pendentes = aguardando confirmação + reservada aguardando pagamento;
+   confirmadas = paga (poltrona ocupada); encerradas = recusada/cancelada */
+var panelResView = "pendentes";
+var panelExcDetail = null;
+function resBucket(r){
+  if(r.status==="aceita" && r.paid) return "confirmadas";
+  if(r.status==="recusada" || r.status==="cancelada") return "encerradas";
+  return "pendentes";
+}
+function bucketCount(bucket, excId){
+  return state.reservations.filter(function(r){
+    return resBucket(r)===bucket && (!excId || r.excId===excId);
+  }).length;
+}
+/* números de uma excursão para o cartão "Por excursão" */
+function excursionStats(exc){
+  var s = { total:exc.seats, free:freeSeats(exc), waitingSeats:0, reservedSeats:0, occupiedSeats:0,
+            pendentes:0, confirmadas:0, passageiros:0, recebido:0, aguardando:0 };
+  state.reservations.forEach(function(r){
+    if(r.excId!==exc.id) return;
+    if(resBucket(r)==="pendentes") s.pendentes++;
+    if(resBucket(r)==="confirmadas") s.confirmadas++;
+    if(r.status==="pendente") s.waitingSeats += r.seats.length;
+    if(r.status==="aceita"){
+      if(r.paid){ s.passageiros += r.passengers.length; s.occupiedSeats += r.seats.length; s.recebido += r.total; }
+      else { s.reservedSeats += r.seats.length; s.aguardando += r.total; }
+    }
+  });
+  return s;
+}
+function occBarHtml(s){
+  function pct(n){ return s.total ? Math.min(100, n/s.total*100) : 0; }
+  return '<span class="occ-bar" aria-hidden="true">'
+    + '<i class="b-occ" style="width:'+pct(s.occupiedSeats)+'%"></i>'
+    + '<i class="b-res" style="width:'+pct(s.reservedSeats)+'%"></i>'
+    + '<i class="b-wait" style="width:'+pct(s.waitingSeats)+'%"></i></span>'
+    + '<span class="occ-legend">'
+    + '<span><i style="background:var(--petrol)"></i>Ocupadas (pagas)</span>'
+    + '<span><i style="background:var(--orange)"></i>Reservadas</span>'
+    + (s.waitingSeats ? '<span><i style="background:var(--sun)"></i>Aguardando confirmação</span>' : "")
+    + '<span><i style="background:#e8f0ef;border:1px solid var(--line)"></i>Livres</span></span>';
+}
+function excNumsHtml(s){
+  return '<span class="exc-nums">'
+    + '<span class="free"><small>Livres</small><b>'+s.free+'</b></span>'
+    + '<span class="res"><small>Reservadas</small><b>'+s.reservedSeats+'</b></span>'
+    + '<span><small>Ocupadas</small><b>'+s.occupiedSeats+'</b></span>'
+    + '<span><small>Total</small><b>'+s.total+'</b></span></span>';
+}
+function excMetaHtml(s){
+  return '<span class="exc-meta">'
+    + '<span>Reservas pendentes: <b>'+s.pendentes+'</b></span>'
+    + '<span>Reservas confirmadas: <b>'+s.confirmadas+'</b></span>'
+    + '<span>Passageiros confirmados: <b>'+s.passageiros+'</b></span>'
+    + '<span>Faltam vender: <b>'+s.free+(s.free===1?" poltrona":" poltronas")+'</b></span>'
+    + '<span class="money-ok">Recebido (pago): <b>'+money(s.recebido)+'</b></span>'
+    + '<span class="money-wait">Aguardando pagamento: <b>'+money(s.aguardando)+'</b></span></span>';
 }
 function statusClass(r){
   if(r.status==="aceita") return r.paid ? "st-paga" : "st-reservada";
@@ -2352,12 +2462,12 @@ function statusClass(r){
 }
 function paymentLabel(r){
   if(r.status==="aceita" && r.paid)
-    return "Pagamento: pago" + (r.paidAt ? " (marcado em " + r.paidAt + ")" : "") + " — poltrona ocupada.";
+    return "Pago" + (r.paidAt ? " em " + r.paidAt : "") + " — poltrona ocupada.";
   if(r.status==="aceita")
-    return "Pagamento: aguardando — combinar no WhatsApp do cliente e depois tocar em “Marcar como pago”.";
+    return "Reservada — aguardando pagamento no WhatsApp.";
   if(r.status==="pendente")
-    return "Pagamento: combinado no WhatsApp depois que a equipe aceitar a reserva.";
-  return "Pagamento: reserva encerrada — poltronas liberadas para outra pessoa reservar.";
+    return "Aguardando confirmação da equipe.";
+  return "Encerrada — poltronas liberadas.";
 }
 function paymentClass(r){
   if(r.status==="aceita" && r.paid) return "pago";
@@ -2368,7 +2478,7 @@ function paymentClass(r){
 function renderPanel(){
   var pend = state.reservations.filter(function(r){return r.status==="pendente";});
   var acc  = state.reservations.filter(function(r){return r.status==="aceita";});
-  var pax  = acc.reduce(function(a,r){return a+r.passengers.length;},0);
+  var pax  = acc.filter(function(r){return r.paid;}).reduce(function(a,r){return a+r.passengers.length;},0);
   var paidVal = acc.filter(function(r){return r.paid;})
     .reduce(function(a,r){return a+r.total;},0);
   var waitingPay = acc.filter(function(r){return !r.paid;}).length;
@@ -2384,14 +2494,15 @@ function renderPanel(){
     if(e.active && d!==null && d>=0 && (!nextExc || d<daysUntilTrip(nextExc))) nextExc = e;
   });
   $("panelStats").innerHTML =
-      '<div class="stat orange"><small>Aguardando confirmação</small><strong>'+pend.length+'</strong><span>reservas para aceitar</span></div>'
-    + '<div class="stat"><small>Total de reservas</small><strong>'+state.reservations.length+'</strong><span>'+acc.length+' reservadas/ocupadas</span></div>'
-    + '<div class="stat green"><small>Passageiros confirmados</small><strong>'+pax+'</strong><span>em reservas aceitas</span></div>'
+      '<div class="stat orange"><small>Reservas pendentes</small><strong>'+bucketCount("pendentes")+'</strong><span>'
+    + pend.length+' aguardando confirmação · '+waitingPay+' aguardando pagamento</span></div>'
+    + '<div class="stat green"><small>Reservas confirmadas</small><strong>'+bucketCount("confirmadas")+'</strong><span>pagas · recebido '+money(paidVal)+'</span></div>'
+    + '<div class="stat green"><small>Passageiros confirmados</small><strong>'+pax+'</strong><span>em reservas pagas</span></div>'
     + '<div class="stat teal"><small>Poltronas ocupadas (pagas)</small><strong>'+occupied+'</strong><span>'+reserved+' reservadas aguardando pagamento</span></div>'
     + '<div class="stat"><small>Poltronas disponíveis</small><strong>'+freeTotal+'</strong><span>somando todas as excursões</span></div>'
     + '<div class="stat"><small>Próxima excursão</small><strong style="font-size:1.3rem">'
     + (nextExc ? esc(nextExc.title+" — "+nextExc.dest) : "—") + '</strong><span>'
-    + (nextExc ? esc(countdownLabel(nextExc))+" · valor já pago "+money(paidVal) : "valor já pago "+money(paidVal))
+    + (nextExc ? esc(countdownLabel(nextExc)) : "")
     + '</span></div>';
 
   var fExc = $("filterExc"), curF = fExc.value;
@@ -2754,8 +2865,10 @@ function saveManual(){
   saveState();
   var savedStatus = res.status, savedCode = res.code;
   closeManual();
-  $("filterStatus").value = savedStatus;
+  panelResView = resBucket(res);
+  panelExcDetail = null;
   $("filterExc").value = "";
+  $("filterSearch").value = "";
   renderPanel();
   renderSite();
   toast("Reserva manual " + savedCode + " salva"
@@ -2766,57 +2879,52 @@ function saveManual(){
   $("resList").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
-function renderReservations(){
-  var st = $("filterStatus").value, ex = $("filterExc").value;
-  var list = state.reservations.filter(function(r){
-    return (!st || r.status===st) && (!ex || r.excId===ex);
-  });
-  if(!list.length){
-    $("resList").innerHTML = '<div class="empty"><strong>Nenhuma reserva aqui</strong>'
-      + "</div>";
-    return;
+function reservationCardHtml(r){
+  var exc = excById(r.excId) || {title:"Excursão", dest:"", depart:"", ret:"", freeAge:5};
+  var actions = "";
+  if(r.status==="pendente"){
+    actions = '<button class="btn btn-green btn-sm" type="button" data-act="aceitar" data-code="'+r.code+'">Aceitar</button>'
+      + '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar resumo + PDF no WhatsApp</button>'
+      + '<button class="btn btn-danger btn-sm" type="button" data-confirm="recusar" data-code="'+r.code+'">Recusar</button>';
+  } else if(r.status==="aceita" && !r.paid){
+    actions = '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar confirmação + PDF no WhatsApp</button>'
+      + '<button class="btn btn-green btn-sm" type="button" data-act="pagar" data-code="'+r.code+'">Marcar como pago</button>'
+      + '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Voltar p/ aguardando</button>'
+      + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
+  } else if(r.status==="aceita" && r.paid){
+    actions = '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar confirmação + PDF no WhatsApp</button>'
+      + '<button class="btn btn-ghost btn-sm" type="button" data-confirm="desfazer-pago" data-code="'+r.code+'">Desfazer pago</button>'
+      + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
+  } else {
+    actions = '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Reabrir reserva</button>';
   }
-  $("resList").innerHTML = list.map(function(r){
-    var exc = excById(r.excId);
-    var actions = "";
-    if(r.status==="pendente"){
-      actions = '<button class="btn btn-green btn-sm" type="button" data-act="aceitar" data-code="'+r.code+'">Aceitar</button>'
-        + '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar resumo + PDF no WhatsApp</button>'
-        + '<button class="btn btn-danger btn-sm" type="button" data-confirm="recusar" data-code="'+r.code+'">Recusar</button>';
-    } else if(r.status==="aceita" && !r.paid){
-      actions = '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar confirmação + PDF no WhatsApp</button>'
-        + '<button class="btn btn-green btn-sm" type="button" data-act="pagar" data-code="'+r.code+'">Marcar como pago</button>'
-        + '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Voltar p/ aguardando</button>'
-        + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
-    } else if(r.status==="aceita" && r.paid){
-      actions = '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar confirmação + PDF no WhatsApp</button>'
-        + '<button class="btn btn-ghost btn-sm" type="button" data-confirm="desfazer-pago" data-code="'+r.code+'">Desfazer pago</button>'
-        + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
-    } else {
-      actions = '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Reabrir reserva</button>';
-    }
-    actions += '<button class="btn btn-orange btn-sm" type="button" data-pdf="'+r.code+'">PDF</button>'
-      + '<button class="btn btn-ghost btn-sm" type="button" data-print="'+r.code+'">Imprimir</button>'
-      + '<div class="confirm-box" id="confirm-'+r.code+'" hidden></div>';
-    return '<article class="res-card"><div class="res-top"><div>'
-      + "<h4>"+esc(r.contactName)+(r.test?' <span class="free-tag">teste</span>':"")+(r.example?' <span class="free-tag">exemplo</span>':"")+(r.manual?' <span class="manual-tag">manual</span>':"")+"</h4>"
-      + '<span class="code-chip">Reserva '+esc(r.code)+'</span>'
-      + '<p class="meta">'+(r.manual?"Reserva manual (painel) · ":"")+esc(r.created)+" · WhatsApp "+esc(r.contactPhone)+"</p></div>"
-      + '<span class="status '+statusClass(r)+'">'+statusLabel(r)+"</span></div>"
-      + '<div class="res-grid">'
-      + "<div><small>Excursão</small><b>"+esc(exc.title)+" — "+esc(exc.dest)+"</b><br>Saída "+esc(exc.depart)+"<br>Retorno "+esc(exc.ret)+"</div>"
-      + "<div><small>Quarto e embarque</small><b>"+esc(r.room)+"</b><br>Embarque: <b>"+esc(r.point)+"</b></div>"
-      + "<div><small>Poltronas e total do pacote</small><b>"+r.seats.join(", ")+"</b><br>Total do pacote: <b>"+money(r.total)+"</b></div>"
-      + "</div>"
-      + (r.paid && r.paidAt ? '<p class="pay-line pago">Pago em '+esc(r.paidAt)+'</p>' : "")
-      + '<p style="font-weight:800;color:var(--deep);margin-bottom:10px">Passageiros</p>'
-      + r.passengers.map(function(pax){ return passengerDetailHtml(pax, exc); }).join("")
-      + (r.notes ? '<p style="font-size:.95rem;margin-bottom:14px"><b>Observação:</b> '+esc(r.notes)+"</p>" : "")
-      + '<div class="res-actions">'+actions+"</div></article>";
-  }).join("");
+  actions += '<button class="btn btn-orange btn-sm" type="button" data-pdf="'+r.code+'">PDF</button>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-print="'+r.code+'">Imprimir</button>'
+    + '<div class="confirm-box" id="confirm-'+r.code+'" hidden></div>';
+  return '<article class="res-card"><div class="res-top"><div>'
+    + "<h4>"+esc(r.contactName)+(r.test?' <span class="free-tag">teste</span>':"")+(r.example?' <span class="free-tag">exemplo</span>':"")+(r.manual?' <span class="manual-tag">manual</span>':"")+"</h4>"
+    + '<span class="code-chip">Reserva '+esc(r.code)+'</span>'
+    + '<p class="meta">'+(r.manual?"Reserva manual (painel) · ":"")+esc(r.created)+" · WhatsApp "+esc(r.contactPhone)+"</p></div>"
+    + '<span class="status '+statusClass(r)+'">'+statusLabel(r)+"</span></div>"
+    + '<div class="res-grid">'
+    + "<div><small>Excursão</small><b>"+esc(exc.title)+" — "+esc(exc.dest)+"</b><br>Saída "+esc(exc.depart)+"<br>Retorno "+esc(exc.ret)+"</div>"
+    + "<div><small>Quarto e embarque</small><b>"+esc(r.room)+"</b><br>Embarque: <b>"+esc(r.point)+"</b></div>"
+    + "<div><small>Poltronas e total do pacote</small><b>"+r.seats.join(", ")+"</b><br>Total do pacote: <b>"+money(r.total)+"</b></div>"
+    + "</div>"
+    + '<p class="pay-line '+paymentClass(r)+'">'+esc(paymentLabel(r))+'</p>'
+    + '<p style="font-weight:800;color:var(--deep);margin-bottom:10px">Passageiros</p>'
+    + r.passengers.map(function(pax){ return passengerDetailHtml(pax, exc); }).join("")
+    + (r.notes ? '<p style="font-size:.95rem;margin-bottom:14px"><b>Observação:</b> '+esc(r.notes)+"</p>" : "")
+    + '<div class="res-actions">'+actions+"</div></article>";
+}
 
+function bindReservationActions(){
   function findRes(code){
     return state.reservations.filter(function(x){return x.code===code;})[0];
+  }
+  /* fora do detalhe da excursão, a tela acompanha a reserva para a aba nova */
+  function goBucket(bucket){
+    if(panelResView!=="por-excursao") panelResView = bucket;
   }
   var btns = $("resList").querySelectorAll("[data-act]");
   for(var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
@@ -2825,15 +2933,16 @@ function renderReservations(){
     if(!r) return;
     if(act==="aceitar"){
       r.status = "aceita";
-      $("filterStatus").value = "aceita";
-      toast("Reserva "+code+" aceita — poltrona(s) "+r.seats.join(", ")+" reservada(s), aguardando pagamento. Toque em “Enviar confirmação + PDF no WhatsApp”.");
+      goBucket("pendentes");
+      toast("Reserva "+code+" aceita — poltrona(s) "+r.seats.join(", ")+" reservada(s). Continua em Pendentes, aguardando pagamento.");
     }
     if(act==="pagar"){
       r.paid = true;
       var now = new Date();
       r.paidAt = now.toLocaleDateString("pt-BR") + " às "
         + now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-      toast("Reserva "+code+" paga — poltrona(s) ocupada(s). Toque em “Enviar confirmação + PDF no WhatsApp”.");
+      goBucket("confirmadas");
+      toast("Reserva "+code+" paga — saiu de Pendentes e foi para Confirmadas. Poltrona(s) ocupada(s).");
     }
     if(act==="reabrir"){
       if(r.status==="recusada" || r.status==="cancelada"){
@@ -2848,8 +2957,8 @@ function renderReservations(){
       r.status = "pendente";
       r.paid = false;
       r.paidAt = "";
-      $("filterStatus").value = "pendente";
-      toast("Reserva "+code+" voltou para aguardando confirmação — poltrona(s) continua(m) bloqueada(s).");
+      goBucket("pendentes");
+      toast("Reserva "+code+" voltou para Pendentes — aguardando confirmação, poltrona(s) bloqueada(s).");
     }
     saveState(); renderPanel(); renderSite();
   });
@@ -2877,16 +2986,17 @@ function renderReservations(){
     box.querySelector("[data-confirm-yes]").addEventListener("click", function(){
       if(act==="liberar"){
         r.status = "cancelada";
-        toast("Reserva "+code+" cancelada — poltrona(s) "+seatsTxt+" liberada(s) e livre(s) para outra pessoa reservar.");
-        $("filterStatus").value = "cancelada";
+        goBucket("encerradas");
+        toast("Reserva "+code+" cancelada — foi para Encerradas e a(s) poltrona(s) "+seatsTxt+" está(ão) livre(s).");
       } else if(act==="recusar"){
         r.status = "recusada";
-        toast("Solicitação "+code+" recusada — poltrona(s) "+seatsTxt+" liberada(s).");
-        $("filterStatus").value = "recusada";
+        goBucket("encerradas");
+        toast("Solicitação "+code+" recusada — foi para Encerradas e a(s) poltrona(s) "+seatsTxt+" está(ão) livre(s).");
       } else {
         r.paid = false;
         r.paidAt = "";
-        toast("Reserva "+code+" voltou para aguardando pagamento — poltrona continua reservada.");
+        goBucket("pendentes");
+        toast("Reserva "+code+" voltou para Pendentes — aguardando pagamento, poltrona reservada.");
       }
       saveState(); renderPanel(); renderSite();
     });
@@ -2910,8 +3020,158 @@ function renderReservations(){
     if(r) printReservationPdf(r);
   });
 }
-$("filterStatus").addEventListener("change", renderReservations);
+
+function emptyResHtml(bucket, searching){
+  if(searching)
+    return '<div class="empty"><strong>Nada encontrado</strong>Confira a busca ou a excursão escolhida.</div>';
+  if(bucket==="pendentes")
+    return '<div class="empty"><strong>Nenhuma reserva pendente</strong>Tudo confirmado por aqui.</div>';
+  if(bucket==="confirmadas")
+    return '<div class="empty"><strong>Nenhuma reserva confirmada ainda</strong>Quando marcar uma reserva como paga, ela vem para cá.</div>';
+  return '<div class="empty"><strong>Nenhuma reserva encerrada</strong></div>';
+}
+
+function renderExcursionCards(){
+  $("resList").innerHTML = '<div class="exc-grid">' + state.excursions.map(function(exc){
+    var s = excursionStats(exc);
+    return '<button type="button" class="exc-res-card" data-exc-open="'+exc.id+'" '
+      + 'aria-label="Ver reservas de '+esc(exc.title)+" — "+esc(exc.dest)+'">'
+      + (exc.img ? '<span class="thumb"><img src="'+esc(exc.img)+'" alt="" loading="lazy"></span>' : "")
+      + '<span class="exc-res-body">'
+      + '<span class="t">'+esc(exc.title)+" — "+esc(exc.dest)+"</span>"
+      + '<span class="d">Saída '+esc(exc.depart)+"</span>"
+      + occBarHtml(s) + excNumsHtml(s) + excMetaHtml(s)
+      + '<span class="exc-open">Ver reservas desta excursão →</span>'
+      + "</span></button>";
+  }).join("") + "</div>";
+  var cards = $("resList").querySelectorAll("[data-exc-open]");
+  for(var i=0;i<cards.length;i++) cards[i].addEventListener("click", function(){
+    panelExcDetail = this.getAttribute("data-exc-open");
+    renderReservations();
+    $("resList").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+function renderExcursionDetail(exc){
+  var s = excursionStats(exc);
+  var pend = state.reservations.filter(function(r){ return r.excId===exc.id && resBucket(r)==="pendentes"; });
+  var conf = state.reservations.filter(function(r){ return r.excId===exc.id && resBucket(r)==="confirmadas"; });
+  var rows = [];
+  state.reservations.forEach(function(r){
+    if(r.excId!==exc.id || r.status!=="aceita") return;
+    r.passengers.forEach(function(p){ rows.push({seat:p.seat, name:p.name, birth:p.birth, phone:p.phone, cpf:p.cpf, age:p.age, point:r.point, code:r.code, paid:!!r.paid}); });
+  });
+  rows.sort(function(a,b){return a.seat-b.seat;});
+
+  $("resList").innerHTML =
+      '<div style="margin-bottom:14px"><button class="btn btn-ghost btn-sm" type="button" data-exc-back>← Todas as excursões</button></div>'
+    + '<div class="exc-detail-head"><h3>'+esc(exc.title)+" — "+esc(exc.dest)+"</h3>"
+    + '<p class="d">Saída '+esc(exc.depart)+" · Retorno "+esc(exc.ret)+"</p>"
+    + occBarHtml(s) + excNumsHtml(s) + excMetaHtml(s)
+    + '<div class="exc-detail-actions">' + copyLinkButtonHtml(exc, "btn-sm") + "</div></div>"
+    + '<h3 class="res-section-title">Pendentes <span class="n">'+pend.length+"</span></h3>"
+    + (pend.length ? pend.map(reservationCardHtml).join("") : emptyResHtml("pendentes", false))
+    + '<h3 class="res-section-title ok">Confirmadas <span class="n">'+conf.length+"</span></h3>"
+    + (conf.length ? conf.map(reservationCardHtml).join("") : emptyResHtml("confirmadas", false))
+    + '<h3 class="res-section-title">Mapa de poltronas e passageiros</h3>'
+    + '<div class="book-grid"><div class="book-main"><h3>Mapa de poltronas</h3>'
+    + '<div id="detailSeatMap">'+seatMapHtml(exc, [], false)+"</div>"
+    + '<div class="legend"><span><i class="lg-free"></i>Livre</span>'
+    + '<span><i class="lg-pend"></i>Aguardando</span><span><i class="lg-res"></i>Reservada</span>'
+    + '<span><i class="lg-occ"></i>Ocupada</span></div>'
+    + '<p id="detailSeatInfo" style="text-align:center;font-weight:700;color:var(--deep);margin-top:12px;min-height:24px">'
+    + s.free+" de "+s.total+" poltronas livres.</p></div>"
+    + '<div class="book-main"><h3>Passageiros</h3><div id="detailPassList">'
+    + (rows.length
+        ? rows.map(function(pax){ return passengerDetailHtml(pax, exc, pax.point, pax.code,
+            pax.paid ? "Ocupada (paga)" : "Reservada"); }).join("")
+        : '<div class="empty"><strong>Nenhum passageiro ainda</strong></div>')
+    + '</div><button class="btn btn-ghost btn-sm" id="detailCopyPass" type="button" style="margin-top:16px;width:100%">Copiar lista de passageiros</button>'
+    + "</div></div>";
+
+  $("resList").querySelector("[data-exc-back]").addEventListener("click", function(){
+    panelExcDetail = null;
+    renderReservations();
+    $("resList").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  bindReservationActions();
+  bindCopyLinkButtons($("resList"));
+  var map = seatMap(exc.id);
+  var seatBtns = $("detailSeatMap").querySelectorAll("[data-seat]");
+  for(var i=0;i<seatBtns.length;i++) seatBtns[i].addEventListener("click", function(){
+    var num = Number(this.getAttribute("data-seat")), info = map[num];
+    var pAge = info ? passengerAge(info.passenger, exc) : null;
+    $("detailSeatInfo").textContent = info
+      ? "Poltrona "+num+": "+info.passenger.name
+        +(pAge!==null ? " ("+pAge+(pAge===1?" ano":" anos")+")" : "")
+        +" ("+statusLabel(info.res).toLowerCase()+") · embarque em "+info.res.point+" · reserva "+info.res.code
+      : "Poltrona "+num+": livre.";
+  });
+  $("detailCopyPass").addEventListener("click", function(){
+    var text = "Passageiros — "+exc.title+" ("+exc.dest+")\nSaída: "+exc.depart+"\n\n"
+      + (rows.length ? rows.map(function(pax){
+          var age = passengerAge(pax, exc);
+          return "Poltrona "+pax.seat+" — "+pax.name
+            +"\n  Nascimento: "+(pax.birth||"não informado")+(age!==null?" ("+age+" anos)":"")
+            +"\n  Celular: "+(pax.phone||"não informado")+" · CPF: "+(pax.cpf||"não informado")
+            +"\n  Embarque: "+pax.point+" · Reserva "+pax.code
+            +" · "+(pax.paid ? "Ocupada (paga)" : "Reservada");
+        }).join("\n\n")
+                     : "Nenhum passageiro confirmado.");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("Lista de passageiros copiada."); },
+        function(){ toast("Não foi possível copiar automaticamente."); });
+    } else toast("Copiar não está disponível neste navegador.");
+  });
+}
+
+function renderReservations(){
+  $("countPendentes").textContent = bucketCount("pendentes");
+  $("countConfirmadas").textContent = bucketCount("confirmadas");
+  $("countEncerradas").textContent = bucketCount("encerradas");
+  var tabBtns = document.querySelectorAll("[data-res-view]");
+  for(var ti=0; ti<tabBtns.length; ti++){
+    var on = tabBtns[ti].getAttribute("data-res-view")===panelResView;
+    tabBtns[ti].classList.toggle("on", on);
+    tabBtns[ti].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  $("resFilters").hidden = panelResView==="por-excursao";
+
+  if(panelResView==="por-excursao"){
+    var exc = panelExcDetail ? excById(panelExcDetail) : null;
+    if(exc) renderExcursionDetail(exc);
+    else { panelExcDetail = null; renderExcursionCards(); }
+    return;
+  }
+
+  var ex = $("filterExc").value;
+  var q = $("filterSearch").value.trim().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var qDigits = q.replace(/\D/g, "");
+  var list = state.reservations.filter(function(r){
+    if(resBucket(r)!==panelResView) return false;
+    if(ex && r.excId!==ex) return false;
+    if(!q) return true;
+    var hay = (r.contactName+" "+r.code+" "
+      + r.passengers.map(function(p){ return p.name; }).join(" "))
+      .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if(hay.indexOf(q)>=0) return true;
+    return !!qDigits && String(r.contactPhone).replace(/\D/g, "").indexOf(qDigits)>=0;
+  });
+  $("resList").innerHTML = list.length
+    ? list.map(reservationCardHtml).join("")
+    : emptyResHtml(panelResView, !!(q || ex));
+  bindReservationActions();
+}
+
+var resTabBtns = document.querySelectorAll("[data-res-view]");
+for(var rti=0; rti<resTabBtns.length; rti++) resTabBtns[rti].addEventListener("click", function(){
+  panelResView = this.getAttribute("data-res-view");
+  panelExcDetail = null;
+  renderReservations();
+});
 $("filterExc").addEventListener("change", renderReservations);
+$("filterSearch").addEventListener("input", renderReservations);
 
 function renderPanelSeats(){
   var exc = excById($("seatExc").value) || state.excursions[0];
