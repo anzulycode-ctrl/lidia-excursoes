@@ -192,14 +192,16 @@ footer.site{margin-top:68px;background:var(--petrol);color:#cfe6e3}
 .foot-in a:hover{color:#5eead4}
 .foot-brand{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .foot-brand .brand-name{color:#fff}.foot-brand .brand-name .l{color:#5eead4}.foot-brand .brand-name .e{color:#fff}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.16);padding:16px 0 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.88rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);padding:20px 0 24px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;font-size:.88rem}
+.foot-legal{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;color:#8fb5b0;font-size:.8rem}
+.foot-legal .privacy-link{color:#8fb5b0;font-size:.8rem;min-height:36px;padding:6px 4px}
 .anzuly{display:inline-flex;align-items:center;gap:5px;color:#8fb5b0;text-decoration:none;font-weight:600;font-size:.72rem;line-height:1.3;white-space:nowrap}
 .anzuly:hover{color:#cfe6e3}
 .anzuly .az{font-family:"Sora",sans-serif;font-weight:800;font-size:.8rem;background:linear-gradient(90deg,#38bdf8,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
 .anzuly small{display:inline;font-weight:600;opacity:.85;font-size:.72rem}
 .anzuly small::before{content:" · "}
 .privacy-link{background:none;border:0;color:#cfe6e3;font-weight:700;padding:8px 4px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
-.restricted{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 16px 8px 9px;border-radius:999px;
+.restricted{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:9px 18px 9px 10px;border-radius:999px;
   background:rgba(255,255,255,.08);border:1px solid rgba(94,234,212,.45);color:#eafff8!important;
   font-size:.9rem;font-weight:800;text-decoration:none;transition:background .15s,transform .12s}
 .restricted:hover{background:rgba(94,234,212,.16)}
@@ -667,13 +669,13 @@ dialog.modal::backdrop{background:rgba(5,45,56,.72)}
     </div>
   </div>
   <div class="wrap foot-bottom">
+    <a href="#" class="restricted" id="openPanel" aria-label="Área restrita — painel da equipe"><span class="lock" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Área restrita</a>
     <a class="anzuly" href="https://www.instagram.com/anzulycode" target="_blank" rel="noopener">
       <span class="az">AZ</span>
       <span>Desenvolvido por ANZULY CODE<small>@anzulycode</small></span>
     </a>
-    <span>© Lídia Excursões · Teófilo Otoni-MG</span>
-    <button class="privacy-link" id="openPrivacy" type="button">Privacidade</button>
-    <a href="#" class="restricted" id="openPanel" aria-label="Área restrita — painel da equipe"><span class="lock" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Área restrita</a>
+    <div class="foot-legal"><span>© Lídia Excursões · Teófilo Otoni-MG ·</span>
+    <button class="privacy-link" id="openPrivacy" type="button">Privacidade</button></div>
   </div>
 </footer>
 </div>
@@ -1031,11 +1033,9 @@ function excursionBySlug(slug){
   }
   return null;
 }
-/* usa o endereço atual da página (Vercel, teste ou onde estiver publicado),
-   trocando só a parte depois do # pelo link da excursão */
+/* link direto público da excursão, para colar no WhatsApp do cliente */
 function excursionDirectLink(exc){
-  var base = window.location.href.split("#")[0];
-  return base + "#excursao=" + excursionSlug(exc);
+  return "https://lidia-excursoes.vercel.app/#excursao=" + excursionSlug(exc);
 }
 var copyLinkIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
 function copyLinkButtonHtml(exc, extraClass){
@@ -1906,29 +1906,32 @@ function buildReservationPdf(r){
   }
   var paying = r.passengers.filter(function(p){ return !passengerFree(p, exc); }).length;
   var freeKids = r.passengers.length - paying;
-  var statusTitle = r.status==="aceita" ? "Confirmação de reserva"
+  var paid = r.status==="aceita" && r.paid;
+  var statusTitle = paid ? "Reserva confirmada"
+    : r.status==="aceita" ? "Confirmação de reserva"
     : r.status==="recusada" ? "Reserva recusada"
     : r.status==="cancelada" ? "Reserva cancelada" : "Solicitação de reserva";
-  var statusText = r.status==="aceita" && r.paid ? "Confirmada e paga — poltrona ocupada"
-    : r.status==="aceita" ? "Reservada — aguardando pagamento"
-    : r.status==="recusada" ? "Recusada pela equipe — poltronas liberadas"
+  var statusText = paid ? "Confirmada e paga"
+    : r.status==="aceita" ? "Reservada"
+    : r.status==="recusada" ? "Recusada — poltronas liberadas"
     : r.status==="cancelada" ? "Cancelada — poltronas liberadas"
-    : "Solicitação enviada — aguardando confirmação da equipe";
-  var statusBg = r.status==="aceita" && r.paid ? "#e2f6e8"
-    : r.status==="aceita" ? "#ffe7d6"
-    : (r.status==="recusada" || r.status==="cancelada") ? "#fdecea" : "#fff3d6";
-  var statusFg = r.status==="aceita" && r.paid ? "#065c2d"
-    : r.status==="aceita" ? "#8a3c07"
-    : (r.status==="recusada" || r.status==="cancelada") ? "#8c2b20" : "#8a5f10";
+    : "Aguardando confirmação da equipe";
+  var statusColor = paid ? "#0b7c7b"
+    : (r.status==="recusada" || r.status==="cancelada") ? "#c0392b" : "#b7791f";
+  var paymentLine = paid
+      ? "Pagamento confirmado" + (r.paidAt ? " em " + r.paidAt : "") + " — poltrona ocupada."
+    : r.status==="aceita" ? "Aguardando pagamento pelo WhatsApp."
+    : (r.status==="recusada" || r.status==="cancelada") ? "Reserva encerrada — poltronas liberadas."
+    : "Pagamento combinado pelo WhatsApp após a confirmação.";
 
-  var W = 595.28, H = 841.89, M = 42, CW = W - M*2;
+  var W = 595.28, H = 841.89, M = 48, CW = W - M*2;
   var pages = [[]], y = 0;
   function ops(){ return pages[pages.length-1]; }
   function num(v){ return Math.round(v*100)/100; }
-  function rect(x, yTop, w, h, fill, stroke, radius, dash){
+  function rect(x, yTop, w, h, fill, stroke, radius){
     var yy = H - yTop - h, o = ops();
     if(fill) o.push(pdfColor(fill) + " rg");
-    if(stroke) o.push(pdfColor(stroke) + " RG 1 w" + (dash ? " [4 3] 0 d" : " [] 0 d"));
+    if(stroke) o.push(pdfColor(stroke) + " RG 1 w [] 0 d");
     if(radius){
       var k = radius * 0.5523;
       o.push([num(x+radius),num(yy),"m",num(x+w-radius),num(yy),"l",
@@ -1943,18 +1946,16 @@ function buildReservationPdf(r){
       o.push(num(x) + " " + num(yy) + " " + num(w) + " " + num(h) + " re");
     }
     o.push(fill && stroke ? "B" : fill ? "f" : "S");
-    if(dash) o.push("[] 0 d");
   }
-  function circle(cx, cyTop, radius, fill, stroke, lineWidth){
+  function circle(cx, cyTop, radius, fill){
     var cy = H - cyTop, k = radius * 0.5523, o = ops();
-    if(fill) o.push(pdfColor(fill) + " rg");
-    if(stroke) o.push(pdfColor(stroke) + " RG " + (lineWidth||1) + " w");
+    o.push(pdfColor(fill) + " rg");
     o.push([num(cx+radius),num(cy),"m",
       num(cx+radius),num(cy+k),num(cx+k),num(cy+radius),num(cx),num(cy+radius),"c",
       num(cx-k),num(cy+radius),num(cx-radius),num(cy+k),num(cx-radius),num(cy),"c",
       num(cx-radius),num(cy-k),num(cx-k),num(cy-radius),num(cx),num(cy-radius),"c",
       num(cx+k),num(cy-radius),num(cx+radius),num(cy-k),num(cx+radius),num(cy),"c","h"].join(" "));
-    o.push(fill && stroke ? "B" : fill ? "f" : "S");
+    o.push("f");
   }
   function text(str, x, yTop, size, bold, color, align){
     var w = pdfTextWidth(str, size, bold);
@@ -1978,145 +1979,117 @@ function buildReservationPdf(r){
     return yTop + lines.length*lineH;
   }
   function header(){
-    rect(0, 0, W, 84, "#07404d");
-    rect(0, 84, W, 6, "#0ea5a4");
-    circle(70, 42, 24, "#f26a1b", "#ffffff", 2);
-    circle(70, 37, 11, "#ffb703");
-    rect(51, 51, 38, 11, "#0b6e6b", null, 5);
-    text("LÍDIA EXCURSÕES", 108, 20, 20, true, "#ffffff");
-    text("Transformando sonhos em realidade", 108, 44, 11.5, false, "#ffd166");
-    text("Teófilo Otoni-MG", 108, 61, 10, false, "#b9d8d0");
-    text("CÓDIGO DA RESERVA", W-M, 20, 8, true, "#ffd166", "right");
-    text(r.code, W-M, 35, 16, true, "#ffffff", "right");
-    if(r.created) text(String(r.created), W-M, 59, 9, false, "#b9d8d0", "right");
-    y = 104;
+    circle(M+13, 58, 13, "#0ea5a4");
+    circle(M+13, 54, 6, "#ffffff");
+    rect(M+6, 64, 14, 4, "#07404d", null, 2);
+    text("LÍDIA EXCURSÕES", M+36, 42, 16, true, "#07404d");
+    text("Transformando sonhos em realidade · Teófilo Otoni-MG", M+36, 62, 9.5, false, "#5b737a");
+    text("CÓDIGO DA RESERVA", W-M, 40, 7.5, true, "#5b737a", "right");
+    text(r.code, W-M, 52, 17, true, "#07404d", "right");
+    if(r.created) text(String(r.created), W-M, 73, 8.5, false, "#5b737a", "right");
+    rect(M, 92, CW, 2.5, "#0ea5a4");
+    y = 112;
   }
   function newPage(){
     pages.push([]);
-    text("Lídia Excursões — Transformando sonhos em realidade", M, 34, 10, true, "#07404d");
-    text("Reserva " + r.code, W-M, 34, 10, true, "#d8540d", "right");
-    rect(M, 52, CW, 2, "#0ea5a4");
-    y = 68;
+    text("Lídia Excursões", M, 36, 10, true, "#07404d");
+    text(r.code, W-M, 36, 10, true, "#0b7c7b", "right");
+    rect(M, 54, CW, 1.5, "#dce9e8");
+    y = 70;
   }
-  function ensure(h){ if(y + h > H - 72) newPage(); }
+  function ensure(h){ if(y + h > H - 66) newPage(); }
   function heading(str){
-    ensure(30);
-    text(str, M, y, 14, true, "#07404d");
-    rect(M, y+19, 44, 3, "#0ea5a4", null, 1.5);
-    y += 30;
+    ensure(34);
+    text(str.toUpperCase(), M, y, 9.5, true, "#0b7c7b");
+    y += 20;
   }
 
   header();
-  text(statusTitle, M, y, 22, true, "#07404d");
-  y += 28;
-  var pillW = pdfTextWidth(statusText, 10.5, true) + 26;
-  rect(M, y, pillW, 24, statusBg, null, 12);
-  text(statusText, M+13, y+5, 10.5, true, statusFg);
-  text(r.manual ? "Reserva manual feita pela equipe" : "Solicitação pelo site",
-       W-M, y+6, 9.5, false, "#5c716b", "right");
-  y += 34;
+  text(statusTitle, M, y, 23, true, "#07404d");
+  y += 31;
+  circle(M+5, y+6, 5, statusColor);
+  text(statusText, M+16, y, 11.5, true, statusColor);
+  y += 30;
 
-  rect(M, y, CW, 58, "#fff8ec", "#f26a1b", 12, true);
-  text("CÓDIGO DA RESERVA", M+18, y+10, 8.5, true, "#5c716b");
-  text(r.code, M+18, y+24, 22, true, "#07404d");
-  para("Guarde este código: é com ele que a equipe localiza a sua reserva.",
-       M+250, y+13, CW-268, 10.5, false, "#5c716b", 14);
-  y += 66;
-
-  heading("Detalhes da viagem");
   var details = [
     ["Excursão", exc.title + (exc.dest ? " — " + exc.dest : "")],
-    ["Poltronas", r.seats.join(", ")],
     ["Saída", exc.depart],
     ["Retorno", exc.ret],
-    ["Tipo de quarto", r.room],
-    ["Ponto de embarque", r.point],
-    ["Responsável pela reserva", r.contactName],
-    ["WhatsApp de contato", r.contactPhone]
+    ["Embarque", r.point],
+    ["Quarto", r.room],
+    ["Poltronas", r.seats.join(", ")],
+    ["Responsável", r.contactName + (r.contactPhone ? " · " + r.contactPhone : "")]
   ];
-  var colW = (CW - 18) / 2;
-  for(var d=0; d<details.length; d+=2){
-    var cells = [details[d], details[d+1]].filter(Boolean);
-    var wrapped = cells.map(function(c){ return wrap(c[1], colW-4, 11.5, true); });
-    var rowH = Math.max.apply(null, wrapped.map(function(l){ return l.length; })) * 14 + 22;
+  var labelW = 118;
+  details.forEach(function(c, i){
+    var lines = wrap(c[1], CW - labelW, 11.5, true);
+    var rowH = Math.max(24, lines.length * 15 + 9);
     ensure(rowH);
-    cells.forEach(function(c, ci){
-      var x = M + ci*(colW+18);
-      text(c[0].toUpperCase(), x, y, 8.5, true, "#5c716b");
-      wrapped[ci].forEach(function(line, li){ text(line, x, y+14+li*14, 11.5, true, "#17302b"); });
-    });
+    text(c[0].toUpperCase(), M, y+2, 8.5, true, "#5b737a");
+    lines.forEach(function(line, li){ text(line, M+labelW, y+li*15, 11.5, true, "#12333b"); });
     y += rowH;
-    rect(M, y-7, CW, 0.7, "#e7ddc8");
-  }
-  y += 6;
+    if(i < details.length-1) rect(M, y-6, CW, 0.7, "#e3eeec");
+  });
+  y += 14;
 
   heading("Passageiros");
   r.passengers.forEach(function(p, idx){
-    ensure(46);
     var free = passengerFree(p, exc);
     var age = passengerAge(p, exc);
-    rect(M, y, CW, 44, idx%2 ? "#ffffff" : "#fff8ec", "#e7ddc8", 10);
-    rect(M+12, y+11, 76, 22, "#f26a1b", null, 7);
-    text("Poltrona " + p.seat, M+50, y+16, 10, true, "#ffffff", "center");
-    text(p.name || "", M+100, y+7, 12, true, "#17302b");
     var sub = [];
-    if(p.birth) sub.push("Nascimento " + p.birth + (age!==null ? " (" + age + (age===1?" ano":" anos") + " na viagem)" : ""));
-    else if(age!==null) sub.push(age + (age===1?" ano":" anos") + " na viagem");
-    if(p.phone) sub.push("Celular " + p.phone);
+    if(p.birth) sub.push("Nascimento " + p.birth + (age!==null ? " (" + age + (age===1?" ano":" anos") + ")" : ""));
+    else if(age!==null) sub.push(age + (age===1?" ano":" anos"));
+    if(p.phone) sub.push(p.phone);
     sub.push("CPF " + cpfMasked(p.cpf));
-    para(sub.join("  ·  "), M+100, y+24, CW-190, 9.5, false, "#5c716b", 11);
-    text(free ? "Não paga" : money(roomPrice), W-M-14, y+14, 11.5, true,
-         free ? "#065c2d" : "#17302b", "right");
-    y += 46;
+    var subLines = wrap(sub.join("  ·  "), CW-64, 9.5, false);
+    var rowH = 24 + subLines.length * 13;
+    ensure(rowH + 4);
+    text(String(p.seat), M+14, y, 13, true, "#0b7c7b", "center");
+    var nameLines = wrap(p.name || "", CW-150, 12, true);
+    nameLines.forEach(function(line, li){ text(line, M+36, y+li*15, 12, true, "#12333b"); });
+    text(free ? "Não paga" : money(roomPrice), W-M, y, 11.5, true,
+         free ? "#0b7c7b" : "#12333b", "right");
+    var subY = y + Math.max(18, nameLines.length*15 + 3);
+    subLines.forEach(function(line, li){ text(line, M+36, subY+li*13, 9.5, false, "#5b737a"); });
+    y = subY + subLines.length*13 + 10;
+    if(idx < r.passengers.length-1) rect(M, y-5, CW, 0.7, "#e3eeec");
   });
-  y += 6;
+  y += 10;
 
-  var boxW = (CW - 18) / 2, boxH = 112;
-  ensure(boxH + 42);
-  rect(M, y, boxW, boxH, "#fff8ec", "#e7ddc8", 12);
-  text("Valores", M+16, y+11, 13, true, "#07404d");
-  text("Valor por pessoa", M+16, y+34, 10.5, false, "#5c716b");
-  text(money(roomPrice), M+boxW-16, y+34, 10.5, true, "#17302b", "right");
-  text("Passageiros que pagam", M+16, y+50, 10.5, false, "#5c716b");
-  text(String(paying), M+boxW-16, y+50, 10.5, true, "#17302b", "right");
-  if(freeKids){
-    text("Criança(s) que não paga(m)", M+16, y+66, 10.5, false, "#5c716b");
-    text(String(freeKids), M+boxW-16, y+66, 10.5, true, "#065c2d", "right");
-  }
-  text("TOTAL DO PACOTE", M+16, y+boxH-20, 9.5, true, "#5c716b");
-  text(money(r.total), M+boxW-16, y+boxH-28, 19, true, "#d8540d", "right");
+  ensure(96);
+  rect(M, y, CW, 62, "#e6f4f3", null, 14);
+  text("Total do pacote", M+18, y+12, 11, true, "#07404d");
+  var totalSub = paying + (paying===1 ? " passageiro" : " passageiros")
+    + " · " + money(roomPrice) + " por pessoa"
+    + (freeKids ? " · " + freeKids + (freeKids===1 ? " criança não paga" : " crianças não pagam") : "");
+  text(totalSub, M+18, y+31, 9.5, false, "#5b737a");
+  text(money(r.total), W-M-18, y+16, 22, true, "#07404d", "right");
+  y += 76;
 
-  var ax = M + boxW + 18;
-  rect(ax, y, boxW, boxH, "#e8f6ec", "#bfe3cb", 12);
-  text(r.paid ? "Pagamento confirmado" : "Pagamento só no WhatsApp", ax+16, y+11, 11.5, true, "#065c2d");
-  para(r.paid
-      ? "Poltrona ocupada e garantida."
-      : (r.status==="recusada" || r.status==="cancelada")
-        ? "Reserva encerrada — poltronas liberadas."
-        : "Aguardando pagamento pelo WhatsApp.",
-       ax+16, y+31, boxW-32, 10.5, false, "#17302b", 13.5);
-  y += boxH + 13;
+  var payLines = wrap(paymentLine, CW-18, 11, true);
+  ensure(payLines.length*15 + 44);
+  circle(M+5, y+6, 5, paid ? "#0b7c7b" : "#b7791f");
+  payLines.forEach(function(line, li){
+    text(line, M+16, y+li*15, 11, true, paid ? "#065c2d" : "#12333b");
+  });
+  y += payLines.length*15 + 16;
 
-  text("Contatos da Lídia Excursões:", M, y, 11, true, "#07404d");
   y = para("WhatsApp (33) 99108-8155 · (33) 98840-7857 · (33) 99105-5592 · Instagram @lidiaexcursoes_",
-           M + pdfTextWidth("Contatos da Lídia Excursões:  ", 11, true), y, CW - 190, 11, false, "#17302b", 14) + 6;
+           M, y, CW, 9.5, false, "#5b737a", 13) + 4;
   if(r.notes){
-    var noteLines = wrap("Observação: " + r.notes, CW, 10.5, false);
-    ensure(noteLines.length * 14 + 10);
-    noteLines.forEach(function(line, li){
-      text(line, M, y + li*14, 10.5, li===0, "#5c716b");
-    });
-    y += noteLines.length * 14 + 8;
+    var noteLines = wrap("Observação: " + r.notes, CW, 9.5, false);
+    ensure(noteLines.length * 13 + 8);
+    noteLines.forEach(function(line, li){ text(line, M, y + li*13, 9.5, false, "#5b737a"); });
+    y += noteLines.length * 13 + 6;
   }
 
   pages.forEach(function(pageOps, i){
     var saved = pages[pages.length-1];
     pages[pages.length-1] = pageOps;
-    rect(M, H-58, CW, 0.7, "#e7ddc8");
-    text("Lídia Excursões — Transformando sonhos em realidade · Teófilo Otoni-MG",
-         M, H-48, 8.5, false, "#5c716b");
-    text("Página " + (i+1) + " de " + pages.length, W-M, H-48, 8.5, false, "#5c716b", "right");
-    text("Desenvolvido por ANZULY CODE · @anzulycode", W/2, H-34, 7, false, "#8aa39b", "center");
+    rect(M, H-54, CW, 0.7, "#dce9e8");
+    text("Lídia Excursões · Teófilo Otoni-MG", M, H-44, 8, false, "#5b737a");
+    text("Página " + (i+1) + " de " + pages.length, W-M, H-44, 8, false, "#5b737a", "right");
+    text("Desenvolvido por ANZULY CODE · @anzulycode", W/2, H-31, 6.5, false, "#93a8ad", "center");
     pages[pages.length-1] = saved;
   });
 
@@ -2167,6 +2140,51 @@ function downloadReservationPdf(r){
   a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   toast("Confirmação em PDF gerada — reserva " + r.code + ".");
+}
+function clientWhatsDigits(r){
+  var digits = String(r.contactPhone||"").replace(/\D/g,"");
+  if(!(digits.length===13 && digits.indexOf("55")===0)) digits = "55"+digits;
+  return digits;
+}
+/* Envia o resumo e o PDF final juntos: abre o compartilhamento do aparelho
+   com o arquivo e o texto (a equipe escolhe o WhatsApp do cliente).
+   Link wa.me não anexa arquivo — se o aparelho não compartilhar arquivo,
+   baixa o PDF e abre o WhatsApp do cliente para anexar o baixado. */
+function shareReservationPdfWhats(r){
+  var blob = buildReservationPdf(r);
+  var filename = reservationPdfFilename(r);
+  var summary = reservationText(r, true);
+  var file = null;
+  try{ file = new File([blob], filename, {type:"application/pdf"}); }catch(e){}
+  if(file && navigator.share && navigator.canShare){
+    var payload = {files:[file], title:"Confirmação de reserva " + r.code,
+                   text: summary + "\n\nSegue o PDF da confirmação em anexo."};
+    if(!navigator.canShare(payload)) payload = {files:[file], title:payload.title};
+    if(navigator.canShare(payload)){
+      navigator.share(payload).then(function(){
+        toast("Confirmação e PDF enviados — reserva " + r.code + ".");
+      }).catch(function(err){
+        if(err && err.name === "AbortError") return;
+        fallbackSharePdfWhats(r, blob, summary);
+      });
+      return;
+    }
+  }
+  fallbackSharePdfWhats(r, blob, summary);
+}
+function fallbackSharePdfWhats(r, blob, summary){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = reservationPdfFilename(r);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  window.open("https://wa.me/" + clientWhatsDigits(r) + "?text="
+    + encodeURIComponent(summary + "\n\nSegue o PDF da confirmação em anexo."),
+    "_blank", "noopener");
+  toast("PDF baixado — no WhatsApp, anexe o PDF baixado e envie junto com o resumo.");
 }
 function printReservationPdf(r){
   var url = URL.createObjectURL(buildReservationPdf(r));
@@ -2704,11 +2722,13 @@ function renderReservations(){
         + '<button class="btn btn-danger btn-sm" type="button" data-confirm="recusar" data-code="'+r.code+'">Recusar</button>';
     } else if(r.status==="aceita" && !r.paid){
       actions = '<button class="btn btn-green btn-sm" type="button" data-act="pagar" data-code="'+r.code+'">Marcar como pago</button>'
-        + '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+wa+'">Enviar no WhatsApp</a>'
+        + '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar resumo + PDF no WhatsApp</button>'
+        + '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'">Só o resumo no WhatsApp</a>'
         + '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Voltar p/ aguardando</button>'
         + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
     } else if(r.status==="aceita" && r.paid){
-      actions = '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+wa+'">Enviar no WhatsApp</a>'
+      actions = '<button class="btn btn-wa btn-sm" type="button" data-share-pdf="'+r.code+'">Enviar confirmação + PDF no WhatsApp</button>'
+        + '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'">Só o resumo no WhatsApp</a>'
         + '<button class="btn btn-ghost btn-sm" type="button" data-confirm="desfazer-pago" data-code="'+r.code+'">Desfazer pago</button>'
         + '<button class="btn btn-danger btn-sm" type="button" data-confirm="liberar" data-code="'+r.code+'">Liberar poltrona(s)</button>';
     } else {
@@ -2752,7 +2772,7 @@ function renderReservations(){
       var now = new Date();
       r.paidAt = now.toLocaleDateString("pt-BR") + " às "
         + now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-      toast("Reserva "+code+" marcada como paga — poltrona(s) "+r.seats.join(", ")+" agora ocupada(s).");
+      toast("Reserva "+code+" paga — poltrona(s) ocupada(s). Toque em “Enviar confirmação + PDF no WhatsApp”.");
     }
     if(act==="reabrir"){
       if(r.status==="recusada" || r.status==="cancelada"){
@@ -2809,6 +2829,12 @@ function renderReservations(){
       }
       saveState(); renderPanel(); renderSite();
     });
+  });
+  var shareBtns = $("resList").querySelectorAll("[data-share-pdf]");
+  for(var si=0; si<shareBtns.length; si++) shareBtns[si].addEventListener("click", function(){
+    var code = this.getAttribute("data-share-pdf");
+    var r = state.reservations.filter(function(x){return x.code===code;})[0];
+    if(r) shareReservationPdfWhats(r);
   });
   var pdfBtns = $("resList").querySelectorAll("[data-pdf]");
   for(var pi=0; pi<pdfBtns.length; pi++) pdfBtns[pi].addEventListener("click", function(){
