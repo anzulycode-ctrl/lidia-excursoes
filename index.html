@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Lídia Excursões — excursões saindo de Teófilo Otoni-MG, Malacacheta e Poté para Prado-BA, Nova Viçosa-BA e Alcobaça-BA. Veja as próximas saídas e reserve sua poltrona online.">
-<meta name="theme-color" content="#07404d">
+<meta name="theme-color" content="#06404d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -27,12 +27,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --petrol:#07404d; --petrol-2:#0a5566; --turq:#0ea5a4; --turq-dark:#0b7c7b; --turq-soft:#e6f4f3;
-  --ink:#12333b; --muted:#5b737a; --line:#dce9e8; --bg:#f7fbfb; --card:#fff;
-  --orange:#f26a1b; --orange-dark:#d8540d; --sun:#ffb703; --wa:#1faa55; --wa-dark:#178a45;
+  /* cores da marca, tiradas da logo: pôr do sol (laranja e amarelo quente)
+     sobre o mar turquesa, com o azul-petróleo escuro para texto e rodapé */
+  --petrol:#06404d; --petrol-2:#0a5a6b; --turq:#0ea9b7; --turq-dark:#07707f; --turq-soft:#e1f4f2;
+  --ink:#17333a; --muted:#5d6f72; --line:#e7ded0; --bg:#fff9f1; --card:#fff;
+  --orange:#f26419; --orange-dark:#c2410c; --sun:#ffb703; --sun-soft:#fff1d6; --sand:#fff6e8;
+  --wa:#1faa55; --wa-dark:#178a45;
   --green:#0a7a3d; --green-dark:#065c2d; --amber:#b7791f; --amber-bg:#fff3d6; --red:#c0392b;
-  --deep:var(--petrol); --teal:var(--turq-dark); --cream:var(--turq-soft); --paper:#fbfdfe;
-  --shadow:0 18px 44px rgba(7,64,77,.14); --shadow-sm:0 6px 22px rgba(7,64,77,.08);
+  --deep:var(--petrol); --teal:var(--turq-dark); --cream:var(--sand); --paper:#fffdf8;
+  --sunset:linear-gradient(90deg,#f26419 0%,#ff9e1b 42%,#ffc72c 68%,#0ea9b7 100%);
+  --sunset-btn:linear-gradient(135deg,#c2410c 0%,#e85d0c 55%,#f97316 100%);
+  --shadow:0 18px 44px rgba(6,64,77,.15); --shadow-sm:0 6px 22px rgba(6,64,77,.08);
   --r:22px;
 }
 *{box-sizing:border-box}
@@ -763,6 +768,142 @@ dialog.modal::backdrop{background:rgba(5,45,56,.72)}
   .print-actions{grid-template-columns:1fr}
   .exc-res-actions{grid-template-columns:1fr}
 }
+
+/* ===== cores da marca: pôr do sol da logo no site inteiro e no painel =====
+   Laranja do sol e amarelo quente no destaque, turquesa do mar de apoio,
+   azul-petróleo escuro no texto e no rodapé, areia suave de fundo.
+   WhatsApp continua verde; status continuam por significado. */
+body{background:linear-gradient(180deg,#fff6e8 0,#fffaf2 380px,var(--bg) 760px)}
+:focus-visible{outline-color:rgba(242,100,25,.6)}
+a{color:var(--turq-dark)}
+/* topo: branco quente com a barrinha do pôr do sol embaixo */
+header.top{background-color:rgba(255,252,246,.96);
+  background-image:var(--sunset);background-repeat:no-repeat;
+  background-size:100% 3px;background-position:bottom left;border-bottom:0}
+.brand-mark{border-color:#ffd9a8;box-shadow:0 6px 18px rgba(242,100,25,.28)}
+.brand-name .l{color:var(--turq-dark)}
+.brand-name .e{background:linear-gradient(90deg,#e85d0c,#ff9e1b);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main a:hover{background:var(--sun-soft);color:var(--orange-dark)}
+.menu-btn{color:var(--orange-dark);border-color:#f3ddba}
+/* botões: principal no degradê do sol, apoio no mar, WhatsApp verde */
+.btn-orange{background:var(--sunset-btn);color:#fff;box-shadow:0 10px 24px rgba(232,93,12,.34)}
+.btn-orange:hover{box-shadow:0 12px 28px rgba(232,93,12,.44)}
+.btn-green{background:linear-gradient(135deg,var(--turq-dark),var(--petrol-2));color:#fff;
+  box-shadow:0 8px 20px rgba(7,112,127,.26)}
+.btn-green:hover{background:linear-gradient(135deg,var(--petrol-2),var(--petrol))}
+.btn-ghost{border-color:#ecd9bd}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange-dark)}
+.btn-copy-link:hover{color:var(--orange-dark)}
+/* chamada principal: calor do pôr do sol sobre a foto, texto bem legível */
+.hero{background:var(--petrol)}
+.hero-bg::after{background:linear-gradient(100deg,rgba(4,43,54,.93) 0%,rgba(6,64,77,.80) 44%,
+  rgba(163,52,8,.42) 80%,rgba(255,158,27,.30) 100%)}
+.hero .kicker{background:rgba(242,100,25,.24);border-color:rgba(255,199,44,.65);color:#ffe9c4}
+.hero h1 .hl{background:linear-gradient(92deg,#ff8a2a,#ffc72c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#fdeeda}
+.hero-points span{background:rgba(4,38,47,.55);border-color:rgba(255,199,44,.4)}
+.next-trip{border-top:4px solid var(--orange)}
+.next-trip small{color:var(--orange-dark)}
+/* carrossel de banners */
+.carousel-frame{border-color:rgba(255,183,3,.65);box-shadow:0 24px 54px rgba(80,32,4,.45)}
+.carousel-track{background:linear-gradient(140deg,#f97316 0%,#ffb703 46%,#0ea9b7 100%)}
+.carousel-info{background:#fffaf2}
+.carousel-arrow{background:rgba(6,64,77,.78)}
+.carousel-arrow:hover{background:var(--orange-dark)}
+.carousel-dots i{background:rgba(255,255,255,.5)}
+.carousel-dots button.on i{background:linear-gradient(90deg,#ff8a2a,#ffc72c)}
+/* seções e cartões */
+.sec-tag{background:var(--sun-soft);color:var(--orange-dark)}
+.card-exc{border-color:#efe3d2}
+.card-exc:hover{box-shadow:0 18px 40px rgba(194,65,12,.16)}
+.badge{background:var(--sunset-btn)}
+.badge.green{background:linear-gradient(135deg,var(--turq-dark),var(--petrol-2))}
+.badge.teal{background:linear-gradient(135deg,#0ea9b7,#07707f)}
+.badge.gold{background:linear-gradient(135deg,#d98a00,#ffb703);color:#4a2f00}
+.countdown{background:var(--sun-soft);color:#8a4b08;border-color:#f3ddba}
+.dest{color:var(--orange-dark)}
+.card-meta span{background:var(--sand);border-color:#efe3d2}
+.seats-line{color:var(--turq-dark)}
+.room-price{background:var(--sand);border-color:#f3e2c6}
+.room-price strong{color:var(--orange-dark)}
+.diff .ic,.point-list .pin{background:var(--sun-soft);color:var(--orange-dark)}
+.step .num{background:var(--sunset-btn);box-shadow:0 8px 18px rgba(232,93,12,.3)}
+.gallery figcaption{background:linear-gradient(transparent,rgba(90,36,4,.72))}
+.final-cta{background:linear-gradient(140deg,var(--petrol) 0%,var(--petrol-2) 52%,#a33408 130%)}
+.final-cta h2 .hl{background:linear-gradient(92deg,#ff8a2a,#ffc72c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.final-cta p{color:#fdeeda}
+.final-cta .btn-orange{background:#fff;color:var(--orange-dark);box-shadow:none}
+/* rodapé azul-petróleo com a barrinha do pôr do sol no topo */
+footer.site{background:var(--petrol);color:#d7ecec;position:relative}
+footer.site::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--sunset)}
+.foot-in a{color:#d7ecec}
+.foot-in a:hover{color:#ffc72c}
+.restricted{border-color:rgba(255,199,44,.5)}
+.restricted:hover{background:rgba(255,183,3,.16)}
+.restricted .lock{background:var(--sunset-btn)}
+/* detalhes e reserva */
+.detail-side,.summary-card,.manual-total{background:linear-gradient(165deg,var(--petrol-2),var(--petrol) 55%)}
+.detail-side .btn-orange,.summary-card .btn-orange{background:var(--sunset-btn);color:#fff;
+  box-shadow:0 10px 24px rgba(232,93,12,.34)}
+.sum-total strong,.manual-total strong{color:#ffc72c}
+.progress div.on{color:var(--orange-dark)} .progress div.on i{background:var(--orange)}
+.progress div.now i{background:var(--sunset-btn)}
+.choice:hover{border-color:var(--orange)}
+.choice.sel{border-color:var(--orange);background:var(--sand);box-shadow:0 0 0 3px rgba(242,100,25,.18)}
+.choice.sel .radio{border-color:var(--orange-dark)}
+.choice.sel .radio::after{background:var(--orange-dark)}
+.choice .val{color:var(--orange-dark)}
+.info-box,.direct-intro,.embark-box{background:var(--turq-soft);border-color:#bfe6e2}
+.field input,.field select,.field textarea{border-color:#e3d9c8}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(242,100,25,.18)}
+.seat-chip{background:var(--sunset-btn)}
+.code-box{background:var(--sand);border-color:var(--orange)}
+.code-box{color:var(--orange-dark)}
+/* poltronas: livre no mar clarinho, escolhida no sol, ocupada verde (pagou),
+   reservada azul-petróleo, aguardando âmbar */
+.bus{background:linear-gradient(180deg,#fff3df 0%,#e9f7f5 55%,#fff 100%);border-color:#ecd9bd}
+.seat{border-color:#9fd8dc;background:#e6f7f6}
+.seat::before{background:rgba(14,169,183,.3)}
+.seat:hover{border-color:var(--orange)}
+.seat.sel{background:var(--sunset-btn);border-color:var(--orange-dark);
+  box-shadow:0 6px 14px rgba(232,93,12,.42)}
+.legend .lg-sel{background:var(--orange);border-color:var(--orange-dark)}
+/* painel */
+#panelView{background:linear-gradient(180deg,#fff1d6 0,#fff9f1 340px)}
+.panel-head{border-color:#efe3d2;border-top:4px solid var(--orange)}
+.panel-logo{border-color:#ffd9a8;box-shadow:0 6px 18px rgba(242,100,25,.28)}
+.panel-brand-name b{background:linear-gradient(90deg,#e85d0c,#ff9e1b);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{border-color:#efe3d2;border-top:4px solid var(--turq)}
+.stat.amber{border-top-color:var(--sun)}
+.stat.green{border-top-color:var(--green)}
+.stat.teal{border-top-color:var(--turq)}
+.stat.money{border-top-color:var(--orange)}
+.stat.money strong{color:var(--orange-dark)}
+.stat.money.green strong{color:var(--green-dark)}
+.tabs button.on,.res-tabs button.on{background:linear-gradient(135deg,var(--petrol-2),var(--petrol));color:#fff}
+.res-tabs button .n{background:var(--turq-soft);color:var(--turq-dark)}
+.exc-open{background:var(--sun-soft);color:var(--orange-dark)}
+.exc-nums .free b{color:var(--turq-dark)}
+.occ-bar{background:#f3e9d8}
+.occ-bar .b-occ{background:linear-gradient(90deg,var(--green),#2fbf71)}
+.occ-bar .b-res{background:linear-gradient(90deg,var(--petrol-2),var(--turq))}
+.occ-bar .b-wait{background:linear-gradient(90deg,#ff9e1b,var(--sun))}
+.manual-box{border-color:var(--orange)}
+.manual-num{background:var(--sunset-btn)}
+.code-chip{background:var(--sand);border-color:var(--orange);color:var(--orange-dark)}
+.banner-field{border-color:#f0c98f}
+.form-section>h5 i{background:var(--sun-soft);color:var(--orange-dark)}
+.res-steps span.now{background:var(--sun-soft);border-color:#f3ddba}
+.res-steps span.now i{background:var(--orange-dark);color:#fff}
+.toast{background:var(--petrol);border:1px solid rgba(255,199,44,.55)}
+.sticky-cta{border-color:#f3ddba}
+.sticky-cta strong{color:var(--orange-dark)}
+
 @media print{
   body{background:#fff}
   .toast{display:none!important}
@@ -1574,7 +1715,7 @@ function freeSeats(exc){
 }
 
 /* ---------- site ---------- */
-var checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b7c7b" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>';
+var checkSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#07707f" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>';
 var pinSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>';
 
 function dateBox(label, iso, fallback){
@@ -1768,7 +1909,7 @@ function renderSite(){
   $("pointList").innerHTML = groups.map(function(g){
     var items = state.points.filter(function(p){return p.group===g;});
     var head = items.length>1
-      ? '<li style="background:#eef6f5"><span class="pin">'+pinSvg+'</span><span>'+esc(g)
+      ? '<li style="background:var(--sun-soft)"><span class="pin">'+pinSvg+'</span><span>'+esc(g)
         + '<small style="display:block;color:var(--muted);font-weight:600">'+items.length+' pontos de embarque</small></span></li>'
         + items.map(function(p){ return '<li style="margin-left:22px"><span class="pin">'+pinSvg+'</span>'+esc(p.name)+'</li>'; }).join("")
       : '<li><span class="pin">'+pinSvg+'</span>'+esc(items[0].name)+'</li>';
@@ -2521,7 +2662,7 @@ function buildReservationPdf(r){
     : "Aguardando confirmação da equipe. Pagamento pelo WhatsApp.";
 
   var W = 595.28, H = 841.89, M = 56, CW = W - M*2;
-  var DEEP = "#07404d", TURQ = "#0ea5a4", INK = "#12333b", MUTED = "#5b737a", LINE = "#dce9e8";
+  var DEEP = "#06404d", TURQ = "#0ea9b7", ORANGE = "#f26419", INK = "#17333a", MUTED = "#5d6f72", LINE = "#e7ded0";
   var pages = [[]], y = 0;
   function ops(){ return pages[pages.length-1]; }
   function num(v){ return Math.round(v*100)/100; }
@@ -2575,7 +2716,8 @@ function buildReservationPdf(r){
   ops().push("q 56 0 0 56 " + M + " " + num(H - 92) + " cm /Im1 Do Q");
   text("Lídia Excursões", M + 68, 52, 17, true, DEEP);
   text("Transformando sonhos em realidade", M + 68, 72, 9.5, false, MUTED);
-  rule(102, TURQ, 2);
+  rule(102, ORANGE, 2);
+  ops().push(pdfColor(TURQ) + " rg " + num(M + CW*0.62) + " " + num(H - 104) + " " + num(CW*0.38) + " 2 re f");
   y = 124;
 
   text(title, M, y, 20, true, DEEP);
@@ -2604,10 +2746,10 @@ function buildReservationPdf(r){
   y += 14;
   var totalLabel = "Total do pacote: ";
   text(totalLabel, M, y, 15, true, DEEP);
-  text(money(r.total), M + pdfTextWidth(totalLabel, 15, true), y, 15, true, DEEP);
+  text(money(r.total), M + pdfTextWidth(totalLabel, 15, true), y, 15, true, "#c2410c");
   y += 32;
 
-  plain(statusLine, 11.5, true, paid ? "#0b7c7b" : INK);
+  plain(statusLine, 11.5, true, paid ? "#065c2d" : INK);
   y += 16;
   plain("WhatsApp (33) 99108-8155 · (33) 98840-7857 · (33) 99105-5592 · Instagram @lidiaexcursoes_",
         9.5, false, MUTED, 14);
@@ -2758,8 +2900,8 @@ function buildPassengerListPdf(exc){
   var free = freeSeats(exc);
   var bus = busById(exc.busId);
   var W = 841.89, H = 595.28, M = 36, CW = W - M*2; /* A4 deitada */
-  var DEEP = "#07404d", TURQ = "#0ea5a4", INK = "#12333b", MUTED = "#5b737a",
-      LINE = "#dce9e8", SOFT = "#e6f4f3", GREEN = "#0a7a3d", GREEN_BG = "#e2f6e8";
+  var DEEP = "#06404d", TURQ = "#0ea9b7", ORANGE = "#f26419", INK = "#17333a", MUTED = "#5d6f72",
+      LINE = "#e7ded0", SOFT = "#fff1d6", GREEN = "#0a7a3d", GREEN_BG = "#e2f6e8";
   var pages = [[]], y = 0;
   function ops(){ return pages[pages.length-1]; }
   function num(v){ return Math.round(v*100)/100; }
@@ -2820,7 +2962,8 @@ function buildPassengerListPdf(exc){
       text("Gerada em " + now.toLocaleDateString("pt-BR") + " às "
         + now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}),
         W - M, 36, 9, false, MUTED, "right");
-      rect(M, 82, CW, 2, TURQ);
+      rect(M, 82, CW*0.62, 2, ORANGE);
+      rect(M + CW*0.62, 82, CW*0.38, 2, TURQ);
       y = 94;
       text("Lista de passageiros — confirmados (pagos)", M, y, 17, true, DEEP);
       y += 26;
@@ -2851,7 +2994,7 @@ function buildPassengerListPdf(exc){
     var lines = Math.max(nameLines.length, pointLines.length);
     var rowH = Math.max(30, lines * 14 + 12);
     if(y + rowH > H - 78){ pages.push([]); pageHead(false); }
-    if(idx % 2 === 1) rect(M, y, CW, rowH, "#f4f9f9");
+    if(idx % 2 === 1) rect(M, y, CW, rowH, "#fff8ee");
     rect(M, y + rowH - 1, CW, 1, LINE);
     var midY = y + rowH/2 - 6;
     text(String(p.seat), colX[0] + cols[0].w/2, midY, 13, true, DEEP, "center");
