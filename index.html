@@ -623,7 +623,7 @@ footer.site{margin-top:64px;background:var(--deep);color:#d9ece7}
       <h2>Painel da equipe</h2>
       <p>Reservas, poltronas, passageiros e excursões da Lídia Excursões.</p>
     </div>
-    <div class="demo-note">Versão de apresentação: os dados ficam salvos neste navegador. As reservas de exemplo estão marcadas como “exemplo” e podem ser apagadas na aba Configurações.</div>
+    <div class="demo-note">Versão de apresentação: os dados ficam salvos neste navegador. As reservas de exemplo estão marcadas como “exemplo” e podem ser apagadas na aba Configurações. Para testar o fluxo, aceite a reserva <b>LE-TESTE</b> (Ana Luiza) e envie o resumo no WhatsApp — cai no +55 33 99879-7281.</div>
     <div class="panel-guide" aria-label="Como usar o painel"><span><b>1</b> Veja quem está aguardando confirmação</span><span><b>2</b> Aceite ou recuse a reserva</span><span><b>3</b> Envie o resumo no WhatsApp do cliente</span></div>
     <div class="stats" id="panelStats"></div>
     <div class="tabs" role="tablist" aria-label="Seções do painel">
@@ -679,7 +679,7 @@ footer.site{margin-top:64px;background:var(--deep);color:#d9ece7}
       <p class="tab-hint">Ajustes da equipe: pontos de embarque e dados de apresentação. Salve depois de editar.</p>
       <div class="edit-card">
         <h4>Pontos de embarque</h4>
-        <p>Malacacheta, Poté e os 3 pontos de Teófilo Otoni (Orvel, Prefeitura e Shopping Tia Teca). Edite o nome de cada ponto — o cliente escolhe o ponto exato na reserva.</p>
+        <p>Malacacheta, Poté e os 3 pontos de Teófilo Otoni (Orvel, Posto São Jacinto e Indiana / Shopping Tia Teca). Edite o nome de cada ponto — o cliente escolhe o ponto exato na reserva.</p>
         <div class="edit-grid" id="pointsEdit"></div>
         <div style="margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px">
           <button class="btn btn-green btn-sm" id="savePoints" type="button">Salvar pontos</button>
@@ -709,14 +709,27 @@ footer.site{margin-top:64px;background:var(--deep);color:#d9ece7}
 "use strict";
 var LS_KEY = "lidia-excursoes-apresentacao-v3";
 
+/* reserva de teste do painel: o WhatsApp do cliente é o da Ana Luiza (Anzuly Code),
+   para ela testar aceitar e enviar o resumo caindo no número dela.
+   Não é número público da Lídia — os do site continuam os dela. É exemplo: apagável
+   em Configurações > Apagar reservas de exemplo. */
+function testReservation(){
+  return { code:"LE-TESTE", excId:"prado-bate-volta", room:"Bate e volta (sem hospedagem)", roomPrice:150,
+    point:"Teófilo Otoni — Posto São Jacinto",
+    seats:[1], passengers:[{seat:1,name:"Ana Luiza (teste)",birth:"01/01/1990",phone:"+55 33 99879-7281",cpf:"529.982.247-25"}],
+    contactName:"Ana Luiza (teste)", contactPhone:"+55 33 99879-7281",
+    notes:"Reserva de teste do painel — aceite e envie o resumo no WhatsApp para conferir. Pode apagar em Configurações.",
+    total:150, status:"pendente", example:true, test:true, created:"Teste do painel" };
+}
+
 function defaultState(){
   return {
     points: [
       {group:"Malacacheta-MG", name:"Malacacheta-MG"},
       {group:"Poté-MG", name:"Poté-MG"},
       {group:"Teófilo Otoni-MG", name:"Teófilo Otoni — Orvel"},
-      {group:"Teófilo Otoni-MG", name:"Teófilo Otoni — Prefeitura"},
-      {group:"Teófilo Otoni-MG", name:"Teófilo Otoni — Shopping Tia Teca"}
+      {group:"Teófilo Otoni-MG", name:"Teófilo Otoni — Posto São Jacinto"},
+      {group:"Teófilo Otoni-MG", name:"Teófilo Otoni — Indiana / Shopping Tia Teca"}
     ],
     buses: [
       {id:"van-15", name:"Van", seats:15},
@@ -751,7 +764,9 @@ function defaultState(){
         includes:["Transporte ida e volta","Hospedagem em pousada perto do farol","Café da manhã","1 dia de churrasco","Água mineral a bordo","Wi-Fi a bordo","Brindes personalizados"],
         rooms:[{name:"Quarto compartilhado", price:750},{name:"Quarto casal/duplo", price:850}] }
     ],
+    testReservationSeeded: true,
     reservations: [
+      testReservation(),
       { code:"LE-EX01", excId:"prado-ferias", room:"Quarto Compartilhado", roomPrice:450, point:"Teófilo Otoni — Orvel",
         seats:[5,6], passengers:[{seat:5,name:"Maria Exemplo",birth:"12/05/1990",phone:"(33) 90000-0001",cpf:"529.982.247-25"},{seat:6,name:"José Exemplo",birth:"03/09/1988",phone:"(33) 90000-0001",cpf:"111.444.777-35"}],
         contactName:"Maria Exemplo", contactPhone:"(33) 90000-0001", total:900, status:"aceita", example:true, created:"Apresentação" },
@@ -763,6 +778,15 @@ function defaultState(){
         contactName:"Ana Exemplo", contactPhone:"(33) 90000-0003", total:750, status:"pendente", example:true, created:"Apresentação" }
     ]
   };
+}
+
+/* correção dos pontos de Teófilo Otoni: os nomes antigos salvos no navegador
+   (pontos padrão e reservas já feitas) passam para os nomes certos, sem apagar nada */
+function migratePointName(name){
+  var n = String(name||"");
+  if(/prefeitura/i.test(n)) return "Teófilo Otoni — Posto São Jacinto";
+  if(/shopping\s+tia\s+teca/i.test(n) && !/indiana/i.test(n)) return "Teófilo Otoni — Indiana / Shopping Tia Teca";
+  return n;
 }
 
 var state = loadState();
@@ -799,6 +823,46 @@ function loadState(){
             });
           }
         });
+        /* atualiza os pontos salvos e o embarque das reservas antigas para os nomes novos */
+        s.points.forEach(function(pt){ if(pt && pt.name) pt.name = migratePointName(pt.name); });
+        s.reservations.forEach(function(r){ if(r && r.point) r.point = migratePointName(r.point); });
+        /* reserva de teste do painel (WhatsApp da Ana Luiza): entra uma única vez nos
+           dados já salvos, sem duplicar a cada abertura e sem apagar reservas reais.
+           Depois de apagada nos exemplos, não volta — a marca testReservationSeeded fica. */
+        if(!s.testReservationSeeded){
+          var existingTest = null;
+          s.reservations.forEach(function(r){
+            if(r && (r.code==="LE-TESTE"
+              || (r.example && String(r.contactPhone||"").replace(/\D/g,"").slice(-11)==="33998797281"))) existingTest = r;
+          });
+          if(existingTest){
+            existingTest.contactPhone = "+55 33 99879-7281";
+            existingTest.example = true;
+            existingTest.test = true;
+          } else {
+            var t = testReservation();
+            var excOk = s.excursions.some(function(e){ return e.id===t.excId; });
+            if(!excOk && s.excursions.length){
+              t.excId = s.excursions[0].id;
+              if(s.excursions[0].rooms && s.excursions[0].rooms.length){
+                t.room = s.excursions[0].rooms[0].name;
+                t.roomPrice = s.excursions[0].rooms[0].price;
+                t.total = t.roomPrice;
+              }
+            }
+            /* não ocupa poltrona de reserva real/exemplo já existente na mesma excursão */
+            var taken = {};
+            s.reservations.forEach(function(r){
+              if(r && r.excId===t.excId && r.status!=="recusada" && r.seats)
+                r.seats.forEach(function(seat){ taken[seat] = true; });
+            });
+            if(taken[t.seats[0]]){
+              for(var seatN=1; seatN<=60; seatN++){ if(!taken[seatN]){ t.seats[0]=seatN; t.passengers[0].seat=seatN; break; } }
+            }
+            s.reservations.unshift(t);
+          }
+          s.testReservationSeeded = true;
+        }
         return s;
       } }
   }catch(e){}
@@ -1237,7 +1301,7 @@ function renderBooking(){
     var groups = [];
     state.points.forEach(function(p){ if(groups.indexOf(p.group)<0) groups.push(p.group); });
     var html = "<h3>2. Onde você vai embarcar?</h3>"
-      + '<p class="hint">Escolha o ponto de partida. Em Teófilo Otoni são 3 pontos: Orvel, Prefeitura e Shopping Tia Teca.</p>';
+      + '<p class="hint">Escolha o ponto de partida. Em Teófilo Otoni são 3 pontos: Orvel, Posto São Jacinto e Indiana / Shopping Tia Teca.</p>';
     groups.forEach(function(g){
       html += '<p style="font-weight:800;color:var(--deep);margin:16px 0 9px">'+esc(g)+'</p><div class="choice-grid">'
         + state.points.filter(function(p){return p.group===g;}).map(function(p){
@@ -1617,8 +1681,9 @@ function renderReservations(){
   }
   $("resList").innerHTML = list.map(function(r){
     var exc = excById(r.excId);
-    var digits = r.contactPhone.replace(/\D/g,"");
-    var wa = "https://wa.me/55"+digits+"?text="+encodeURIComponent(reservationText(r,true));
+    var digits = String(r.contactPhone||"").replace(/\D/g,"");
+    if(!(digits.length===13 && digits.indexOf("55")===0)) digits = "55"+digits;
+    var wa = "https://wa.me/"+digits+"?text="+encodeURIComponent(reservationText(r,true));
     var actions = "";
     if(r.status==="pendente"){
       actions = '<button class="btn btn-green btn-sm" type="button" data-act="aceitar" data-code="'+r.code+'">Aceitar reserva</button>'
@@ -1630,7 +1695,7 @@ function renderReservations(){
       actions = '<button class="btn btn-ghost btn-sm" type="button" data-act="reabrir" data-code="'+r.code+'">Reabrir reserva</button>';
     }
     return '<article class="res-card"><div class="res-top"><div>'
-      + "<h4>"+esc(r.contactName)+(r.example?' <span class="free-tag">exemplo</span>':"")+"</h4>"
+      + "<h4>"+esc(r.contactName)+(r.test?' <span class="free-tag">teste</span>':"")+(r.example?' <span class="free-tag">exemplo</span>':"")+"</h4>"
       + '<p class="meta">Reserva '+esc(r.code)+" · "+esc(r.created)+" · WhatsApp "+esc(r.contactPhone)+"</p></div>"
       + '<span class="status st-'+r.status+'">'+statusLabel(r.status)+"</span></div>"
       + '<div class="res-grid">'
