@@ -1088,6 +1088,124 @@ dialog.quick-code{max-width:min(640px,94vw);max-height:96vh}
   .link-field{flex-direction:column}
 }
 
+/* ===== configurações: um assunto de cada vez, sem rolagem infinita ===== */
+.config-section{padding:0;overflow:hidden;margin-bottom:12px}
+.config-section.open{border-color:var(--orange)}
+.config-head{width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+  background:#fff;border:0;padding:16px 18px;min-height:80px;color:var(--ink)}
+.config-section.open .config-head{background:var(--sand)}
+.config-ic{width:50px;height:50px;flex:0 0 auto;border-radius:16px;background:var(--sun-soft);
+  color:var(--orange-dark);display:grid;place-items:center}
+.config-head-txt{flex:1;min-width:0}
+.config-head-txt strong{display:block;font-family:"Sora",sans-serif;font-size:1.22rem;
+  color:var(--petrol);line-height:1.2}
+.config-head-txt small{display:block;color:var(--muted);font-weight:600;font-size:.9rem;margin-top:2px}
+.config-chevron{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--turq-soft);
+  color:var(--petrol);display:grid;place-items:center;transition:transform .2s}
+.config-head[aria-expanded="true"] .config-chevron{transform:rotate(180deg);
+  background:var(--orange);color:#fff}
+.config-body{padding:18px;border-top:1px solid var(--line)}
+.config-body>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.config-body .edit-card:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.config-chevron{transition:none}}
+
+/* ===== pontos de embarque: adicionar, corrigir e excluir ===== */
+.add-point-box{border:2px dashed var(--orange);background:var(--sand);border-radius:20px;
+  padding:18px;margin-bottom:20px}
+.add-point-box h5{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:1.12rem;color:var(--petrol)}
+.add-point-box>p{color:var(--muted);font-weight:600;font-size:.93rem;margin-bottom:14px}
+.add-point-box .field{margin:0}
+.field-hint{display:block;color:var(--muted);font-weight:600;font-size:.85rem;margin-top:6px}
+.add-point-all{margin-top:14px;background:#fff}
+.add-point-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.add-point-actions .btn{min-height:56px;padding:14px 24px}
+.points-list-title{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:1.05rem;color:var(--petrol)}
+.points-list-title span{color:var(--orange-dark)}
+.points-list-hint{color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:14px}
+.point-input-row{display:flex;gap:8px;align-items:stretch}
+.point-input-row input{flex:1;min-width:0}
+.point-del{flex:0 0 auto;width:52px;min-height:52px;border:2px solid #f0c4bf;background:#fff;
+  color:var(--red);border-radius:15px;display:grid;place-items:center}
+.point-del:hover{background:#fdf2f1}
+.point-row.point-new input{border-color:var(--green);background:#eefaf1;
+  box-shadow:0 0 0 3px rgba(10,122,61,.16)}
+.saved-msg.err{color:#a93226}
+@media (max-width:640px){
+  .add-point-actions .btn{width:100%}
+}
+
+/* ===== painel responsivo (vale por cima das regras antigas) =====
+   Computador: topo em linha, indicadores e abas lado a lado, Configurações
+   em cartões lado a lado (o aberto ocupa a largura toda).
+   Celular: tudo empilhado, sem sobreposição e sem texto espremido. */
+#tab-config[hidden]{display:none!important}
+.panel-head{flex-wrap:wrap}
+.panel-title{flex:1 1 260px;min-width:min(260px,100%)}
+.panel-title h2{text-wrap:balance}
+.panel-head-actions{flex:0 1 auto;justify-content:flex-end}
+.stats{grid-template-columns:repeat(4,1fr)}
+.stat.money{grid-column:auto}
+.stat:last-child{grid-column:auto}
+.tabs{grid-template-columns:repeat(7,1fr)}
+.tabs button{min-width:0}
+@media (min-width:901px){
+  #tab-config{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #tab-config>.panel-section-title,#tab-config>.panel-section-sub{grid-column:1/-1}
+  #tab-config>.panel-section-sub{margin-bottom:2px}
+  .config-section{margin-bottom:0}
+  .config-section.open{grid-column:1/-1}
+  #pointsEdit{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:641px) and (max-width:900px){
+  .panel-head-actions{flex:1 1 100%;margin-left:0;display:grid;
+    grid-template-columns:repeat(3,1fr)}
+  .panel-head-actions .btn{width:100%;padding:13px 12px;text-align:center}
+  .stats{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .tabs button[data-tab="imprimir"]{grid-column:span 2}
+  .tabs button[data-tab="config"]{grid-column:auto}
+  #tab-config{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  #tab-config>.panel-section-title,#tab-config>.panel-section-sub{grid-column:1/-1}
+  #tab-config>.panel-section-sub{margin-bottom:2px}
+  .config-section{margin-bottom:0}
+  .config-section.open{grid-column:1/-1}
+}
+@media (max-width:700px){
+  #panelView .edit-grid{grid-template-columns:1fr}
+  .bus-layout-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #panelView .shell{padding-top:14px}
+  .panel-topbar{gap:8px}
+  .panel-topbar .demo-note{margin-left:auto;text-align:center;font-size:.76rem;
+    padding:7px 11px;line-height:1.35}
+  .panel-head{gap:12px;padding:16px;border-radius:20px}
+  .panel-logo{width:50px;height:50px}
+  .panel-title{flex:1 1 calc(100% - 62px);min-width:0}
+  .panel-title h2{font-size:1.5rem}
+  .panel-title p{font-size:.88rem}
+  .panel-head-actions{flex:1 1 100%;width:100%;margin-left:0;display:grid;
+    grid-template-columns:1fr;gap:9px}
+  .panel-head-actions .btn{width:100%;min-height:54px;padding:13px 16px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{min-height:112px;padding:14px 8px 12px}
+  .stat small{font-size:.68rem}
+  .stat strong{font-size:1.9rem}
+  .stat.money strong{font-size:1.18rem}
+  .stat span{font-size:.78rem}
+  .tabs{grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+  .tabs button{min-height:58px;padding:10px 6px;font-size:.94rem;line-height:1.25}
+  .tabs button[data-tab="imprimir"]{grid-column:auto}
+  .tabs button[data-tab="config"]{grid-column:1/-1}
+  .config-head{gap:11px;padding:14px;min-height:74px}
+  .config-ic{width:46px;height:46px;border-radius:14px}
+  .config-head-txt strong{font-size:1.14rem}
+  .config-head-txt small{font-size:.87rem}
+  .config-body{padding:16px 14px}
+  .res-tabs{grid-template-columns:1fr 1fr}
+  .filters{grid-template-columns:1fr}
+}
+
 @media print{
   body{background:#fff}
   .toast{display:none!important}
@@ -1448,42 +1566,97 @@ dialog.quick-code{max-width:min(640px,94vw);max-height:96vh}
     </div>
     <div id="tab-config" hidden>
       <h3 class="panel-section-title">Configurações</h3>
-      <p class="panel-section-sub">Tudo que é configuração fica aqui, separadinho por assunto: <b>ônibus</b>, <b>pontos de embarque</b>, <b>contatos da agência</b> e <b>dados de apresentação</b>.</p>
-      <div class="edit-card" id="configBuses">
-        <h4>Ônibus</h4>
-        <p>Configure cada veículo uma vez: quantidade de poltronas, formato das fileiras, o <b>lugar ao lado do motorista</b> (guia, passageiro ou só a entrada), última fileira, poltronas bloqueadas e itens como banheiro. O mapa de poltronas de todas as excursões que usam o ônibus se adapta sozinho.</p>
-        <div id="busManage"></div>
-      </div>
-      <div class="edit-card">
-        <h4>Pontos de embarque</h4>
-        <p>Os pontos que a pessoa pode escolher na hora de reservar.</p>
-        <div class="edit-grid" id="pointsEdit"></div>
-        <div style="margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px">
-          <button class="btn btn-green btn-sm" id="savePoints" type="button">Salvar pontos</button>
-          <span class="saved-msg" id="pointsSaved"></span>
+      <p class="panel-section-sub">Toque num assunto para abrir. Um de cada vez, sem rolagem infinita: <b>Ônibus</b>, <b>Contatos</b>, <b>Pontos de embarque</b> e <b>Dados de apresentação</b>.</p>
+
+      <section class="edit-card config-section" id="configBuses">
+        <button class="config-head" type="button" data-config-toggle="onibus" aria-expanded="false" aria-controls="configBodyOnibus">
+          <span class="config-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3"/><path d="M3 11h18M7 21v-4M17 21v-4"/><circle cx="7.5" cy="14" r=".6" fill="currentColor"/><circle cx="16.5" cy="14" r=".6" fill="currentColor"/></svg></span>
+          <span class="config-head-txt"><strong>Ônibus</strong><small><span id="configBusCount"></span>Poltronas, lugar do motorista e banheiro</small></span>
+          <span class="config-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="config-body" id="configBodyOnibus" hidden>
+          <p>Configure cada veículo uma vez: quantidade de poltronas, formato das fileiras, o <b>lugar ao lado do motorista</b> (guia, passageiro ou só a entrada), última fileira, poltronas bloqueadas e itens como banheiro. O mapa de poltronas de todas as excursões que usam o ônibus se adapta sozinho.</p>
+          <div id="busManage"></div>
         </div>
-      </div>
-      <div class="edit-card">
-        <h4>Contatos da agência</h4>
-        <p>Os WhatsApps e o Instagram que aparecem no site. O primeiro WhatsApp é o dos botões “Falar no WhatsApp”.</p>
-        <div class="edit-grid">
-          <label class="field"><span>WhatsApp principal</span><input id="agencyWa1" type="tel" inputmode="tel" autocomplete="off"></label>
-          <label class="field"><span>WhatsApp 2</span><input id="agencyWa2" type="tel" inputmode="tel" autocomplete="off"></label>
-          <label class="field"><span>WhatsApp 3</span><input id="agencyWa3" type="tel" inputmode="tel" autocomplete="off"></label>
-          <label class="field"><span>Instagram</span><input id="agencyInsta" type="text" autocomplete="off" placeholder="@lidiaexcursoes_"></label>
+      </section>
+
+      <section class="edit-card config-section" id="configContacts">
+        <button class="config-head" type="button" data-config-toggle="contatos" aria-expanded="false" aria-controls="configBodyContatos">
+          <span class="config-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span>
+          <span class="config-head-txt"><strong>Contatos</strong><small>WhatsApps e Instagram que aparecem no site</small></span>
+          <span class="config-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="config-body" id="configBodyContatos" hidden>
+          <p>Os WhatsApps e o Instagram que aparecem no site. O primeiro WhatsApp é o dos botões “Falar no WhatsApp”.</p>
+          <div class="edit-grid">
+            <label class="field"><span>WhatsApp principal</span><input id="agencyWa1" type="tel" inputmode="tel" autocomplete="off"></label>
+            <label class="field"><span>WhatsApp 2</span><input id="agencyWa2" type="tel" inputmode="tel" autocomplete="off"></label>
+            <label class="field"><span>WhatsApp 3</span><input id="agencyWa3" type="tel" inputmode="tel" autocomplete="off"></label>
+            <label class="field"><span>Instagram</span><input id="agencyInsta" type="text" autocomplete="off" placeholder="@lidiaexcursoes_"></label>
+          </div>
+          <div style="margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+            <button class="btn btn-green" id="saveAgency" type="button" style="min-height:54px">Salvar contatos</button>
+            <span class="saved-msg" id="agencySaved"></span>
+          </div>
         </div>
-        <div style="margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px">
-          <button class="btn btn-green" id="saveAgency" type="button" style="min-height:54px">Salvar contatos</button>
-          <span class="saved-msg" id="agencySaved"></span>
+      </section>
+
+      <section class="edit-card config-section" id="configPoints">
+        <button class="config-head" type="button" data-config-toggle="pontos" aria-expanded="false" aria-controls="configBodyPontos">
+          <span class="config-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <span class="config-head-txt"><strong>Pontos de embarque</strong><small>Adicionar, corrigir e excluir<span id="configPointCount"></span></small></span>
+          <span class="config-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="config-body" id="configBodyPontos" hidden>
+          <p>Os pontos que a pessoa pode escolher na hora de reservar. Adicione um ponto novo ou corrija o nome de um que já existe — o site, a reserva e o painel passam a mostrar na hora.</p>
+          <div class="add-point-box">
+            <h5>Adicionar ponto novo</h5>
+            <p>Escreva a <b>cidade</b> e o <b>nome do ponto</b>. Pode ser um ponto novo numa cidade que já existe ou uma cidade nova inteira.</p>
+            <div class="edit-grid">
+              <div class="field">
+                <label for="newPointGroup">1. Cidade</label>
+                <input id="newPointGroup" type="text" list="pointGroups" autocomplete="off" placeholder="Ex.: Teófilo Otoni-MG">
+                <datalist id="pointGroups"></datalist>
+                <small class="field-hint">Escolha uma cidade que já existe ou escreva uma nova, com a sigla do estado.</small>
+              </div>
+              <div class="field">
+                <label for="newPointName">2. Nome do ponto</label>
+                <input id="newPointName" type="text" autocomplete="off" placeholder="Ex.: Rodoviária">
+                <small class="field-hint">É esse nome que a pessoa vê ao reservar. Se escrever só o local, a gente completa com a cidade: “Rodoviária” vira “Teófilo Otoni — Rodoviária”.</small>
+              </div>
+            </div>
+            <label class="check-row add-point-all"><input type="checkbox" id="newPointAll" checked aria-label="Já deixar esse ponto marcado em todas as excursões atuais"><span>Já deixar esse ponto marcado em todas as excursões atuais<small class="field-hint" style="margin-top:2px">Desmarcado, ele entra só nas excursões que aceitam todos os pontos; nas outras, marque depois no lápis Editar da excursão.</small></span></label>
+            <div id="newPointError"></div>
+            <div class="add-point-actions">
+              <button class="btn btn-orange" id="addPoint" type="button">+ Adicionar ponto de embarque</button>
+              <span class="saved-msg" id="pointAdded"></span>
+            </div>
+          </div>
+          <h5 class="points-list-title">Pontos já cadastrados <span id="pointsCount"></span></h5>
+          <p class="points-list-hint">Para corrigir um nome, mude o texto e toque em <b>Salvar pontos</b>. A lixeira exclui o ponto das novas reservas — quem já reservou continua com o embarque guardado.</p>
+          <div class="edit-grid" id="pointsEdit"></div>
+          <div class="confirm-box" id="pointConfirm" hidden></div>
+          <div style="margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+            <button class="btn btn-green" id="savePoints" type="button" style="min-height:54px">Salvar pontos</button>
+            <span class="saved-msg" id="pointsSaved"></span>
+          </div>
         </div>
-      </div>
-      <div class="edit-card">
-        <h4>Dados de apresentação</h4>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-danger btn-sm" id="clearExamples" type="button">Apagar reservas de exemplo</button>
-          <button class="btn btn-ghost btn-sm" id="resetDemo" type="button">Restaurar apresentação</button>
+      </section>
+
+      <section class="edit-card config-section" id="configData">
+        <button class="config-head" type="button" data-config-toggle="dados" aria-expanded="false" aria-controls="configBodyDados">
+          <span class="config-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
+          <span class="config-head-txt"><strong>Dados de apresentação</strong><small>Reservas de exemplo para testar o painel</small></span>
+          <span class="config-chevron"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="config-body" id="configBodyDados" hidden>
+          <p>Apague as reservas de exemplo quando a equipe já tiver testado, ou restaure a apresentação para voltar tudo como estava.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-danger btn-sm" id="clearExamples" type="button">Apagar reservas de exemplo</button>
+            <button class="btn btn-ghost btn-sm" id="resetDemo" type="button">Restaurar apresentação</button>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
     <div style="margin-top:34px;display:flex;justify-content:center">
       <a class="anzuly" href="https://www.instagram.com/anzulycode" target="_blank" rel="noopener"><span>Desenvolvido por ANZULY CODE<small>@anzulycode</small></span>
@@ -1884,10 +2057,97 @@ function codeByCode(code){
     if(state.codes[i].code===code) return state.codes[i];
   return null;
 }
+/* O link carrega os dados da reserva nele mesmo (codificados no parâmetro
+   "dados"): excursão, código, quantidade de passageiros, pagamento
+   (total/50% e método) e celular. Assim ele abre em qualquer celular já
+   reconhecendo o código, mesmo sem banco de dados — os dados salvos só no
+   aparelho de quem gerou não eram encontrados em outro navegador.
+   Versão de apresentação: ao finalizar, a pessoa envia o resumo para a
+   equipe no WhatsApp, e é esse resumo que a equipe registra. */
+function codeDataChecksum(text){
+  var h = 0x811c9dc5;
+  for(var i=0;i<text.length;i++){
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+function codeDataEncode(payload){
+  var json = JSON.stringify(payload);
+  var bytes = new TextEncoder().encode(json);
+  var bin = "";
+  bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+  var b64 = btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return b64 + "." + codeDataChecksum(b64);
+}
+function codeDataDecode(raw){
+  try{
+    var parts = String(raw||"").split(".");
+    if(parts.length!==2 || codeDataChecksum(parts[0])!==parts[1]) return null;
+    var b64 = parts[0].replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    var p = JSON.parse(new TextDecoder().decode(bytes));
+    if(!p || p.v!==1) return null;
+    p.c = normalizeCodeInput(p.c);
+    if(!/^LE-[A-Z0-9]{4,10}$/.test(p.c)) return null;
+    if(!p.e || !excById(p.e)) return null;
+    p.n = Math.max(1, Math.min(20, parseInt(p.n,10) || 1));
+    if(p.p!=="50") p.p = "total";
+    p.m = String(p.m||"Pix").slice(0,40);
+    p.t = String(p.t||"").replace(/\D/g,"").slice(0,13);
+    return p;
+  }catch(e){ return null; }
+}
+function formatPhoneBR(digits){
+  var d = String(digits||"").replace(/\D/g,"");
+  if(d.length===13 && d.indexOf("55")===0) d = d.slice(2);
+  if(d.length===11) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length===10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return d;
+}
 function codeLink(c){
   var exc = excById(c.excId);
+  var res = reservationByCode(c.code);
+  var payload = {
+    v:1, c:c.code, e:c.excId,
+    n:Number(c.passengers) || (res ? res.passengers.length : 1),
+    p:c.payType || (res ? res.payType : "total") || "total",
+    m:c.payMethod || (res ? res.payMethod : "") || "Pix",
+    t:String(c.contactPhone || (res ? res.contactPhone : "")).replace(/\D/g,"")
+  };
   return "https://lidia-excursoes.vercel.app/#excursao="
-    + (exc ? excursionSlug(exc) : "") + "&codigo=" + c.code;
+    + (exc ? excursionSlug(exc) : "") + "&codigo=" + c.code
+    + "&dados=" + codeDataEncode(payload);
+}
+/* dados que vieram no próprio link (hash ou busca) */
+function directLinkData(){
+  var hash = window.location.hash || "";
+  var m = hash.match(/dados=([^&\s]+)/i);
+  if(!m) m = (window.location.search || "").match(/[?&]dados=([^&]+)/i);
+  if(!m) return null;
+  try{ return codeDataDecode(decodeURIComponent(m[1])); }
+  catch(e){ return codeDataDecode(m[1]); }
+}
+/* reconhece o código que veio no link neste aparelho: se ele ainda não
+   existe aqui, entra na lista local para a pessoa escolher as poltronas.
+   Código cancelado/usado neste aparelho continua valendo como está. */
+function importCodeFromLinkData(p){
+  if(!p) return null;
+  var existing = codeByCode(p.c);
+  if(existing) return existing;
+  var res = reservationByCode(p.c);
+  var c = {
+    code:p.c, excId:p.e, passengers:p.n, payType:p.p, payMethod:p.m,
+    contactName:"", contactPhone:formatPhoneBR(p.t),
+    status:res ? "usado" : "aguardando",
+    created:"Link da equipe", fromLink:true
+  };
+  state.codes.unshift(c);
+  saveState();
+  return c;
 }
 function reservationByCode(code){
   code = normalizeCodeInput(code);
@@ -2346,8 +2606,11 @@ function embarkSummary(exc){
   return groups.map(function(g){
     var items = pts.filter(function(pt){return pt.group===g;});
     if(items.length===1) return "<b>"+esc(items[0].name)+"</b>";
+    var base = g.replace(/\s*-\s*[A-Z]{2}$/,"");
     var names = items.map(function(pt){
-      return esc(pt.name.replace(/^Teófilo Otoni\s*[—-]\s*/,""));
+      var n = pt.name;
+      if(n.indexOf(base)===0) n = n.slice(base.length).replace(/^\s*[—-]\s*/,"") || n;
+      return esc(n);
     }).join(", ");
     return "<b>"+esc(g)+"</b> ("+names+")";
   }).join(" · ");
@@ -2599,10 +2862,18 @@ function directCode(){
 function handleDirectLink(){
   var slug = directExcursionSlug();
   var code = directCode();
-  if(!slug && !code) return false;
+  var linkData = directLinkData();
+  if(!slug && !code && !linkData) return false;
+  /* o link novo leva os dados da reserva: reconhece o código neste
+     aparelho, mesmo que ele tenha sido gerado em outro celular */
+  if(linkData && (!code || normalizeCodeInput(code)===linkData.c)){
+    importCodeFromLinkData(linkData);
+    code = linkData.c;
+  }
   var codeObj = code ? codeByCode(code) : null;
   var res = code ? reservationByCode(code) : null;
-  var exc = slug ? excursionBySlug(slug)
+  var exc = (linkData && codeObj) ? excById(codeObj.excId)
+    : slug ? excursionBySlug(slug)
     : (codeObj ? excById(codeObj.excId) : (res ? excById(res.excId) : null));
   /* código válido de quem já pagou abre mesmo se marcaram esgotado depois:
      aguardando preencher (se ainda couber) ou reserva já pronta e reservada */
@@ -2735,6 +3006,9 @@ var STEP_LABELS = ["Código","Quarto","Embarque","Poltronas","Quem vai","Conferi
 function validateCodeForBooking(raw){
   var code = normalizeCodeInput(raw);
   if(!code) return {error:"Coloque o código que a equipe passou."};
+  /* código que veio no link da equipe é reconhecido em qualquer aparelho */
+  var linkData = directLinkData();
+  if(linkData && linkData.c===code) importCodeFromLinkData(linkData);
   /* código de reserva já preenchida (pedido pago ou código já usado):
      abre tudo pronto e reservado, sem preencher nada de novo */
   var res = reservationByCode(code);
@@ -2746,7 +3020,12 @@ function validateCodeForBooking(raw){
     return {error:"Este código ainda não está liberado. Fale com a equipe no WhatsApp."};
   }
   var c = codeByCode(code);
-  if(!c) return {error:"Código não encontrado. Confira as letras e os números e tente de novo."};
+  if(!c){
+    /* código que veio no link da equipe é reconhecido em qualquer aparelho */
+    var linkData = directLinkData();
+    if(linkData && linkData.c===code) c = importCodeFromLinkData(linkData);
+  }
+  if(!c) return {error:"Código não encontrado neste aparelho. Confira as letras e os números — ou abra pelo link que a equipe enviou no WhatsApp, que reconhece o código em qualquer celular."};
   if(c.status==="cancelado")
     return {error:"Este código foi cancelado. Fale com a equipe no WhatsApp."};
   if(c.status!=="aguardando")
@@ -2792,7 +3071,7 @@ function applyReservationToBook(r){
   intro.innerHTML = "Código <b>" + esc(r.code) + "</b> confirmado — sua reserva já está <b>"
     + (r.paid ? "confirmada" : "reservada") + "</b>. Não precisa preencher nada de novo.";
   intro.hidden = false;
-  try{ history.replaceState(null, "", "#excursao="+excursionSlug(exc)+"&codigo="+r.code); }catch(e){}
+  try{ history.replaceState(null, "", "#"+codeLink({code:r.code, excId:r.excId, passengers:r.passengers.length, payType:r.payType, payMethod:r.payMethod, contactName:r.contactName, contactPhone:r.contactPhone}).split("#")[1]); }catch(e){}
 }
 function applyCodeToBook(c){
   book.mode = "codigo";
@@ -2812,7 +3091,7 @@ function applyCodeToBook(c){
   bb.src = exc.img || ""; bb.alt = exc.alt || bannerAlt(exc);
   bb.parentNode.hidden = !exc.img;
   $("bookCopyLink").setAttribute("data-copy-link", exc.id);
-  try{ history.replaceState(null, "", "#excursao="+excursionSlug(exc)+"&codigo="+c.code); }catch(e){}
+  try{ history.replaceState(null, "", "#"+codeLink(c).split("#")[1]); }catch(e){}
 }
 function startBooking(excId, fromDirectLink, codePrefill){
   var exc = excById(excId); if(!exc) return;
@@ -2842,7 +3121,9 @@ function startBooking(excId, fromDirectLink, codePrefill){
     book.step = 3; /* direto para as poltronas */
     intro.innerHTML = "Código <b>" + esc(checked.codeObj.code) + "</b> confirmado — reserva para <b>"
       + book.codeInfo.passengers + (book.codeInfo.passengers===1 ? " passageiro" : " passageiros")
-      + "</b> · Pagamento: <b>" + esc(paymentSummary(book.codeInfo)) + "</b>.";
+      + "</b> · Pagamento: <b>" + esc(paymentSummary(book.codeInfo)) + "</b>. "
+      + "Escolha " + book.codeInfo.passengers
+      + (book.codeInfo.passengers===1 ? " poltrona." : " poltronas.");
     intro.hidden = false;
   } else {
     if(checked && checked.error) book.codeError = checked.error;
@@ -3059,6 +3340,7 @@ function renderBooking(){
   if(book.step===0){
     main.innerHTML = "<h3>1. Coloque seu código de reserva</h3>"
       + '<p class="hint">É o código que a equipe passou depois do pagamento. '
+      + 'Se você veio pelo link do WhatsApp, ele já reconhece o código em qualquer celular e cai direto nas poltronas. '
       + 'Se sua reserva já foi preenchida, ela abre pronta e reservada para baixar o comprovante. '
       + 'Se o código foi gerado antes, você escolhe as poltronas e preenche os dados.</p>'
       + '<div class="field"><label for="codeEntry">Código da reserva</label>'
@@ -3101,7 +3383,9 @@ function renderBooking(){
       var intro = $("directIntro");
       intro.innerHTML = "Código <b>" + esc(book.codeInfo.code) + "</b> confirmado — reserva para <b>"
         + book.codeInfo.passengers + (book.codeInfo.passengers===1 ? " passageiro" : " passageiros")
-        + "</b> · Pagamento: <b>" + esc(paymentSummary(book.codeInfo)) + "</b>.";
+        + "</b> · Pagamento: <b>" + esc(paymentSummary(book.codeInfo)) + "</b>. "
+      + "Escolha " + book.codeInfo.passengers
+      + (book.codeInfo.passengers===1 ? " poltrona." : " poltronas.");
       intro.hidden = false;
       renderBooking();
     }
@@ -4381,12 +4665,15 @@ function renderSuccess(){
           : "<p>Pagamento a combinar com a equipe no WhatsApp.</p>")
     + '<div class="code-box"><small>Código da reserva</small>'+esc(r.code)+"</div>"
     + details
-    + '<div style="display:grid;gap:10px;max-width:420px;margin:16px auto 0">'
+    + '<p style="max-width:420px;margin:16px auto 0;font-weight:700;color:var(--petrol)">'
+    + 'Para a equipe registrar suas poltronas, toque no botão verde e envie o resumo '
+    + 'com o código <b>'+esc(r.code)+'</b> no WhatsApp dela.</p>'
+    + '<div style="display:grid;gap:10px;max-width:420px;margin:12px auto 0">'
+    + '<a class="btn btn-wa" target="_blank" rel="noopener" style="min-height:60px;font-size:1.05rem" href="'
+    + agencyWaLink(reservationText(r,false))
+    + '">Enviar resumo para a equipe no WhatsApp</a>'
     + '<button class="btn btn-orange" type="button" id="donePdf" style="min-height:58px;font-size:1.05rem">Baixar comprovante</button>'
     + '<button class="btn btn-ghost" type="button" id="donePrint">Imprimir comprovante</button>'
-    + '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+agencyWaLink("Olá! Sou " + r.contactName + ", da reserva " + r.code
-        + " (" + exc.title + " — " + exc.dest + "). Preciso de ajuda com minha reserva.")
-    + '">Falar com a equipe no WhatsApp</a>'
     + '<button class="btn btn-ghost" type="button" id="doneHome">Voltar para as excursões</button>'
     + "</div>"
     + '<p style="margin-top:18px"><a href="#" id="donePanel" style="color:var(--muted);font-size:.88rem">Área da equipe</a></p>'
@@ -5178,7 +5465,9 @@ function renderQuickCode(){
       + ' · Pagamento: ' + esc(paymentSummary(generated)) + '</p>'
       + '<p style="color:var(--muted);font-weight:600;text-align:center;margin-top:8px">'
       + 'Toque no botão verde: abre o WhatsApp com a mensagem pronta, com o link e o código — '
-      + 'é só apertar enviar. A pessoa abre o link, escolhe as poltronas e preenche os dados.</p>'
+      + 'é só apertar enviar. A pessoa abre o link, escolhe as poltronas e preenche os dados. '
+      + 'O link já leva os dados da reserva, então abre em qualquer celular; ao finalizar, '
+      + 'ela envia o resumo para a equipe no WhatsApp.</p>'
       + '<div class="link-field"><input id="quickCodeLink" type="text" readonly '
       + 'aria-label="Link com o código da reserva" value="' + esc(link) + '"></div>'
       + '<div class="code-actions">'
@@ -5403,7 +5692,9 @@ function renderCodes(){
       + ' · Pagamento: ' + esc(paymentSummary(last)) + '</p>'
       + '<p style="color:var(--muted);font-weight:600;text-align:center;margin-top:8px">'
       + 'Toque no botão verde: abre o WhatsApp com a mensagem pronta, com o link e o código — '
-      + 'é só apertar enviar. A pessoa abre o link, escolhe as poltronas e preenche os dados.</p>'
+      + 'é só apertar enviar. A pessoa abre o link, escolhe as poltronas e preenche os dados. '
+      + 'O link já leva os dados da reserva, então abre em qualquer celular; ao finalizar, '
+      + 'ela envia o resumo para a equipe no WhatsApp.</p>'
       + '<div class="link-field"><input type="text" readonly data-link-field '
       + 'aria-label="Link com o código da reserva" value="' + esc(codeLink(last)) + '"></div>'
       + '<div class="code-actions">'
@@ -6508,6 +6799,36 @@ function showPanelTab(name){
     $("tab-"+t).hidden = t !== name;
   });
 }
+/* Configurações: Ônibus, Contatos, Pontos de embarque e Dados como cartões
+   que abrem e fecham ao tocar — um de cada vez, sem rolagem infinita.
+   Começa tudo fechado: a tela fica curtinha no celular. */
+var openConfigSection = "";
+function setConfigSection(name){
+  openConfigSection = name || "";
+  document.querySelectorAll("[data-config-toggle]").forEach(function(head){
+    var on = head.getAttribute("data-config-toggle")===openConfigSection;
+    head.setAttribute("aria-expanded", on ? "true" : "false");
+    var body = $(head.getAttribute("aria-controls"));
+    if(body) body.hidden = !on;
+    var section = head.closest(".config-section");
+    if(section) section.classList.toggle("open", on);
+  });
+}
+function openConfig(name, scroll){
+  setConfigSection(name);
+  if(scroll){
+    var head = document.querySelector('[data-config-toggle="'+name+'"]');
+    if(head) setTimeout(function(){
+      head.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+  }
+}
+document.querySelectorAll("[data-config-toggle]").forEach(function(head){
+  head.addEventListener("click", function(){
+    var name = head.getAttribute("data-config-toggle");
+    if(openConfigSection===name) setConfigSection("");
+    else openConfig(name, true);
+  });
+});
 function formSection(n, title, inner){
   return '<div class="form-section"><h5><i>'+n+'</i>'+title+'</h5>'+inner+'</div>';
 }
@@ -6748,7 +7069,7 @@ function renderExcursionEdit(){
     if(openBusesBtn) openBusesBtn.addEventListener("click", function(){
       showPanelTab("config");
       renderBusManage();
-      $("configBuses").scrollIntoView({behavior:"smooth", block:"start"});
+      openConfig("onibus", true);
     });
     var situationBtns = card.querySelectorAll("[data-situation]");
     for(var stb=0; stb<situationBtns.length; stb++)
@@ -6882,7 +7203,9 @@ function excursionEditFormHtml(exc){
             var on = pointsForExc(exc).some(function(x){ return x.name===pt.name; });
             return '<label class="check-row"><input type="checkbox" data-point-check value="'
               + esc(pt.name) + '"' + (on ? " checked" : "") + '><span>' + esc(pt.name) + '</span></label>';
-          }).join("") + '</div>')
+          }).join("") + '</div>'
+        + '<p class="age-line" style="margin-top:10px">Faltou um ponto? Adicione em '
+        + '<b>Configurações › Pontos de embarque</b> — ele entra aqui na lista.</p>')
     + formSection(8, "Situação da excursão",
         '<div class="choice-grid">'
         + '<button type="button" class="choice' + (exc.active && !exc.soldOut ? " sel" : "")
@@ -6999,6 +7322,8 @@ function busPreviewHtml(bus){
 function renderBusManage(){
   var box = $("busManage");
   if(!box) return;
+  if($("configBusCount")) $("configBusCount").textContent = state.buses.length
+    + (state.buses.length===1 ? " veículo · " : " veículos · ");
   var newBusBase = {name:"", seats:46, layout:"2+2", frontSeat:"guide",
                     lastRowFull:false, blockedSeats:[], features:["wifi","agua"]};
   box.innerHTML = state.buses.map(function(b){
@@ -7144,7 +7469,7 @@ function renderBusManage(){
 $("openBusesBtn").addEventListener("click", function(){
   showPanelTab("config");
   renderBusManage();
-  $("configBuses").scrollIntoView({behavior:"smooth", block:"start"});
+  openConfig("onibus", true);
 });
 
 /* criar excursão do zero, em passos curtos */
@@ -7227,7 +7552,9 @@ function renderNewExc(){
         '<div class="point-checks">' + state.points.map(function(pt){
             return '<label class="check-row"><input type="checkbox" data-ne-point value="'
               + esc(pt.name) + '" checked><span>' + esc(pt.name) + '</span></label>';
-          }).join("") + '</div>')
+          }).join("") + '</div>'
+        + '<p class="age-line" style="margin-top:10px">Faltou um ponto? Adicione em '
+        + '<b>Configurações › Pontos de embarque</b> — ele entra aqui na lista.</p>')
     + formSection(8, "Situação",
         '<div class="choice-grid">'
         + '<button type="button" class="choice' + (newExcForm.situation==="aberta" ? " sel" : "")
@@ -7403,15 +7730,179 @@ function renderNewExc(){
   });
 }
 
-function renderPointsEdit(){
+/* ---------- pontos de embarque: adicionar, corrigir e excluir ----------
+   O ponto novo entra em state.points, então aparece sozinho no site
+   (Embarques e contato), na escolha de embarque da reserva, na reserva
+   manual e nas caixinhas do lápis Editar / criar excursão. */
+function pointNorm(s){
+  return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/\s+/g," ").trim();
+}
+function pointGroupBase(group){
+  return String(group||"").replace(/\s*-\s*[A-Za-z]{2}$/,"").trim();
+}
+function renderPointsEdit(highlightName){
   var counters = {};
   $("pointsEdit").innerHTML = state.points.map(function(p,i){
     counters[p.group] = (counters[p.group]||0) + 1;
     var totalInGroup = state.points.filter(function(x){ return x.group===p.group; }).length;
-    return '<div class="field"><label>'+esc(p.group)
+    return '<div class="field point-row'+(highlightName && p.name===highlightName ? " point-new" : "")+'"><label>'+esc(p.group)
       +(totalInGroup>1 ? " — ponto "+counters[p.group] : "")+'</label>'
-      + '<input data-point-idx="'+i+'" type="text" aria-label="Nome do ponto de embarque em '+esc(p.group)+' — '+esc(p.name)+'" value="'+esc(p.name)+'"></div>';
+      + '<div class="point-input-row">'
+      + '<input data-point-idx="'+i+'" type="text" aria-label="Nome do ponto de embarque em '+esc(p.group)+' — '+esc(p.name)+'" value="'+esc(p.name)+'">'
+      + '<button class="point-del" type="button" data-point-del="'+i+'" '
+      + 'aria-label="Excluir o ponto '+esc(p.name)+'" title="Excluir este ponto">'
+      + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+      + 'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/></svg>'
+      + '</button></div></div>';
   }).join("");
+  var groups = [];
+  state.points.forEach(function(p){ if(groups.indexOf(p.group)<0) groups.push(p.group); });
+  $("pointGroups").innerHTML = groups.map(function(g){
+    return '<option value="'+esc(g)+'"></option>'; }).join("");
+  $("pointsCount").textContent = "(" + state.points.length
+    + (state.points.length===1 ? " ponto" : " pontos") + ")";
+  if($("configPointCount")) $("configPointCount").textContent = " · " + state.points.length
+    + (state.points.length===1 ? " ponto cadastrado" : " pontos cadastrados");
+  var delBtns = $("pointsEdit").querySelectorAll("[data-point-del]");
+  for(var i=0;i<delBtns.length;i++) delBtns[i].addEventListener("click", function(){
+    askDeletePoint(Number(this.getAttribute("data-point-del")));
+  });
+}
+function showPointError(msg){
+  $("newPointError").innerHTML = msg
+    ? '<div class="err" role="alert">'+esc(msg)+'</div>' : "";
+  if(msg) $("newPointError").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function addPoint(){
+  var groupRaw = $("newPointGroup").value.replace(/\s+/g," ").trim();
+  var nameRaw = $("newPointName").value.replace(/\s+/g," ").trim()
+    .replace(/^[—\-\s]+|[—\-\s]+$/g,"");
+  $("pointAdded").textContent = "";
+  if(groupRaw.length<2){
+    showPointError("Escreva a cidade do ponto novo — por exemplo: Teófilo Otoni-MG.");
+    $("newPointGroup").focus(); return;
+  }
+  if(nameRaw.length<2){
+    showPointError("Escreva o nome do ponto — por exemplo: Rodoviária.");
+    $("newPointName").focus(); return;
+  }
+  /* cidade que já existe entra com a grafia de sempre, mesmo sem acento ou sem a sigla */
+  var group = groupRaw;
+  state.points.forEach(function(p){
+    if(pointNorm(p.group)===pointNorm(groupRaw)
+       || pointNorm(pointGroupBase(p.group))===pointNorm(pointGroupBase(groupRaw)))
+      group = p.group;
+  });
+  /* só o local vira nome completo: "Rodoviária" em Teófilo Otoni-MG
+     fica "Teófilo Otoni — Rodoviária", igual aos pontos que já existem */
+  var base = pointGroupBase(group);
+  var name = nameRaw;
+  if(pointNorm(nameRaw).indexOf(pointNorm(base))<0)
+    name = base + " — " + nameRaw;
+  var existing = null;
+  state.points.forEach(function(p){
+    if(pointNorm(p.name)===pointNorm(name)) existing = p; });
+  if(existing){
+    showPointError("Esse ponto já está cadastrado: " + existing.name
+      + " (" + existing.group + "). Ele já aparece para a pessoa escolher.");
+    return;
+  }
+  showPointError("");
+  /* entra junto dos outros pontos da mesma cidade, não solto no fim da lista */
+  var insertAt = state.points.length;
+  state.points.forEach(function(p,i){ if(p.group===group) insertAt = i+1; });
+  var markAll = $("newPointAll").checked;
+  var markedIn = [];
+  state.points.splice(insertAt, 0, {group:group, name:name});
+  if(markAll){
+    state.excursions.forEach(function(exc){
+      if(Array.isArray(exc.pointNames) && exc.pointNames.length
+         && exc.pointNames.indexOf(name)<0){
+        exc.pointNames.push(name); markedIn.push(exc);
+      }
+    });
+  }
+  if(!saveState()){
+    state.points.splice(insertAt, 1);
+    markedIn.forEach(function(exc){
+      exc.pointNames = exc.pointNames.filter(function(n){ return n!==name; }); });
+    showPointError("Não foi possível salvar no aparelho — tente de novo.");
+    return;
+  }
+  $("newPointGroup").value = group;
+  $("newPointName").value = "";
+  renderPanel(); renderSite();
+  renderPointsEdit(name);
+  $("pointAdded").textContent = "Ponto adicionado ✓";
+  toast("Ponto adicionado: " + name
+    + ". Já aparece no site e na hora de reservar.");
+  var row = $("pointsEdit").querySelector(".point-new");
+  if(row) row.scrollIntoView({behavior:"smooth", block:"center"});
+}
+$("addPoint").addEventListener("click", addPoint);
+["newPointGroup","newPointName"].forEach(function(id){
+  $(id).addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); addPoint(); }
+  });
+  $(id).addEventListener("input", function(){ showPointError(""); });
+});
+function askDeletePoint(idx){
+  var point = state.points[idx];
+  if(!point) return;
+  var box = $("pointConfirm");
+  if(state.points.length<=1){
+    box.innerHTML = "<p>Esse é o único ponto de embarque — adicione outro antes de excluir este.</p>"
+      + '<div class="row"><button class="btn btn-ghost btn-sm" type="button" data-point-del-no>Entendi</button></div>';
+    box.hidden = false;
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    box.querySelector("[data-point-del-no]").addEventListener("click", function(){
+      box.hidden = true; });
+    return;
+  }
+  var onlyIn = state.excursions.filter(function(exc){
+    return Array.isArray(exc.pointNames) && exc.pointNames.length===1
+      && exc.pointNames[0]===point.name; });
+  if(onlyIn.length){
+    box.innerHTML = "<p><b>" + esc(point.name) + "</b> é o único ponto marcado em "
+      + onlyIn.map(function(exc){
+          return "<b>" + esc(exc.title + " — " + exc.dest) + "</b>"; }).join(", ")
+      + ". Marque outro ponto no lápis Editar dessa excursão e depois exclua este.</p>"
+      + '<div class="row"><button class="btn btn-ghost btn-sm" type="button" data-point-del-no>Entendi</button></div>';
+    box.hidden = false;
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    box.querySelector("[data-point-del-no]").addEventListener("click", function(){
+      box.hidden = true; });
+    return;
+  }
+  var usedIn = state.reservations.filter(function(r){
+    return r.point===point.name; }).length;
+  box.innerHTML = "<p>Excluir o ponto <b>" + esc(point.name) + "</b> (" + esc(point.group) + ")? "
+    + "Ele some do site e das novas reservas."
+    + (usedIn ? " " + usedIn + (usedIn===1
+        ? " reserva que já usa esse ponto continua com o embarque guardado."
+        : " reservas que já usam esse ponto continuam com o embarque guardado.") : "")
+    + "</p>"
+    + '<div class="row"><button class="btn btn-danger btn-sm" type="button" '
+    + 'data-point-del-yes>Sim, excluir o ponto</button>'
+    + '<button class="btn btn-ghost btn-sm" type="button" data-point-del-no>Não</button></div>';
+  box.hidden = false;
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  box.querySelector("[data-point-del-no]").addEventListener("click", function(){
+    box.hidden = true; });
+  box.querySelector("[data-point-del-yes]").addEventListener("click", function(){
+    state.points.splice(idx, 1);
+    state.excursions.forEach(function(exc){
+      if(Array.isArray(exc.pointNames))
+        exc.pointNames = exc.pointNames.filter(function(n){ return n!==point.name; });
+    });
+    box.hidden = true;
+    saveState(); renderPanel(); renderSite();
+    $("pointsSaved").className = "saved-msg";
+    $("pointsSaved").textContent = "Ponto excluído: " + point.name + ".";
+    toast("Ponto excluído: " + point.name + ".");
+  });
 }
 $("saveAgency").addEventListener("click", function(){
   var list = [$("agencyWa1").value.trim(), $("agencyWa2").value.trim(), $("agencyWa3").value.trim()];
@@ -7429,11 +7920,39 @@ $("saveAgency").addEventListener("click", function(){
 });
 $("savePoints").addEventListener("click", function(){
   var inputs = $("pointsEdit").querySelectorAll("[data-point-idx]");
+  var names = [], problem = "";
   for(var i=0;i<inputs.length;i++){
-    var v = inputs[i].value.trim();
-    if(v) state.points[Number(inputs[i].getAttribute("data-point-idx"))].name = v;
+    var v = inputs[i].value.replace(/\s+/g," ").trim();
+    if(v.length<2) problem = "Nenhum ponto pode ficar sem nome. Para tirar um ponto da lista, use a lixeira dele.";
+    else if(names.some(function(n){ return pointNorm(n)===pointNorm(v); }))
+      problem = "Tem dois pontos com o mesmo nome: " + v + ". Mude um deles.";
+    names.push(v);
   }
-  saveState(); renderSite(); renderPointsEdit();
+  if(problem){
+    $("pointsSaved").className = "saved-msg err";
+    $("pointsSaved").textContent = problem;
+    return;
+  }
+  /* nome corrigido vale também nas excursões que têm pontos marcados
+     e nas reservas que já escolheram esse embarque */
+  var renames = [];
+  for(var j=0;j<inputs.length;j++){
+    var idx = Number(inputs[j].getAttribute("data-point-idx"));
+    if(state.points[idx].name !== names[j])
+      renames.push({from:state.points[idx].name, to:names[j]});
+    state.points[idx].name = names[j];
+  }
+  renames.forEach(function(rn){
+    state.excursions.forEach(function(exc){
+      if(Array.isArray(exc.pointNames))
+        exc.pointNames = exc.pointNames.map(function(n){
+          return n===rn.from ? rn.to : n; });
+    });
+    state.reservations.forEach(function(r){
+      if(r.point===rn.from) r.point = rn.to; });
+  });
+  saveState(); renderSite(); renderPanel();
+  $("pointsSaved").className = "saved-msg";
   $("pointsSaved").textContent = "Salvo! O site já mostra os novos nomes.";
   toast("Pontos de embarque atualizados.");
 });
